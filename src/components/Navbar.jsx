@@ -12,7 +12,7 @@ export default function Navbar({ onLogoClick }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/80 transition-colors duration-200 no-print">
+    <nav className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-white/10 dark:bg-[#080808]/90 transition-colors duration-200 no-print">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo Section */}
@@ -23,19 +23,19 @@ export default function Navbar({ onLogoClick }) {
               }}
               className="flex items-center space-x-2 group focus:outline-none cursor-pointer bg-transparent border-0 p-0 font-inherit"
             >
-              <span className="text-2xl font-black tracking-wider bg-gradient-to-r from-violet-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent transition-all duration-300 group-hover:from-violet-500 group-hover:to-purple-500 dark:from-violet-400 dark:via-indigo-400 dark:to-purple-500 dark:group-hover:from-violet-300 dark:group-hover:to-purple-400">
-                OTZ
+              <span className="text-3xl font-sans font-bold tracking-tight text-slate-900 dark:text-white">
+                OT<span className="text-indigo-600 dark:text-[#D4FF00] font-serif italic font-bold">Z</span>
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-violet-600 dark:bg-violet-500 animate-pulse"></span>
+              <span className="h-1.5 w-1.5 rounded-full bg-indigo-600 dark:bg-[#D4FF00] animate-pulse"></span>
             </button>
           </div>
 
           {/* Navigation Links, Bag Button & Theme Toggle */}
           <div className="flex items-center space-x-4">
-            <div className="hidden sm:flex items-center space-x-6 mr-2">
+            <div className="hidden sm:flex items-center space-x-6 mr-2 font-mono text-xs uppercase tracking-wider">
               <a
                 href="#contact"
-                className="text-sm font-medium text-slate-500 transition-colors duration-200 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                className="text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-[#D4FF00] transition-colors duration-200"
               >
                 Contact Us
               </a>
@@ -44,12 +44,12 @@ export default function Navbar({ onLogoClick }) {
                 <div className="relative">
                   <button
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                    className="flex items-center space-x-2 rounded-full border border-slate-200 bg-slate-50/50 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition-all duration-300 hover:border-violet-500/50 hover:bg-white hover:text-violet-650 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200 dark:hover:border-violet-500/50 dark:hover:bg-slate-900 dark:hover:text-white group cursor-pointer"
+                    className="flex items-center space-x-2 rounded-full border border-slate-200 bg-slate-50/50 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition-all duration-300 hover:border-indigo-500/50 hover:bg-white hover:text-indigo-600 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-200 dark:hover:border-[#D4FF00]/50 dark:hover:bg-slate-900 dark:hover:text-white group cursor-pointer"
                   >
-                    <div className="h-6 w-6 rounded-full bg-violet-600 dark:bg-violet-500 text-white flex items-center justify-center font-black text-[10px] tracking-tighter">
+                    <div className="h-6 w-6 rounded-full bg-indigo-600 dark:bg-[#D4FF00] text-white dark:text-black flex items-center justify-center font-mono font-black text-[10px] tracking-tighter">
                       {user.name.charAt(0)}
                     </div>
-                    <span className="max-w-[100px] truncate font-bold text-slate-800 dark:text-slate-200">@{user.handle}</span>
+                    <span className="max-w-[100px] truncate font-mono text-xs font-bold text-slate-800 dark:text-slate-200">@{user.handle}</span>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
@@ -76,12 +76,12 @@ export default function Navbar({ onLogoClick }) {
                         onClick={() => setIsDropdownOpen(false)}
                       ></div>
 
-                      <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-slate-200 bg-white py-2 shadow-xl dark:border-slate-800 dark:bg-slate-950 z-40 animate-scale-up">
-                        <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-900">
-                          <p className="text-[10px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                      <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-slate-200 bg-white py-2 shadow-xl dark:border-white/10 dark:bg-[#121212] z-40 animate-scale-up">
+                        <div className="px-4 py-2 border-b border-slate-100 dark:border-white/10">
+                          <p className="text-[10px] font-mono font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                             Signed in as
                           </p>
-                          <p className="text-xs font-bold text-slate-850 truncate dark:text-slate-200">
+                          <p className="text-xs font-mono font-bold text-slate-850 truncate dark:text-slate-200">
                             {user.name}
                           </p>
                         </div>
@@ -90,7 +90,7 @@ export default function Navbar({ onLogoClick }) {
                             setIsCampaignsModalOpen(true);
                             setIsDropdownOpen(false);
                           }}
-                          className="flex w-full items-center px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-violet-650 dark:text-slate-350 dark:hover:bg-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                          className="flex w-full items-center px-4 py-2.5 text-xs font-mono font-bold text-slate-700 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-[#D4FF00] transition-colors cursor-pointer"
                         >
                           <span className="mr-2">📊</span> My Campaigns
                         </button>
@@ -99,7 +99,7 @@ export default function Navbar({ onLogoClick }) {
                             logout();
                             setIsDropdownOpen(false);
                           }}
-                          className="flex w-full items-center px-4 py-2.5 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:text-rose-450 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+                          className="flex w-full items-center px-4 py-2.5 text-xs font-mono font-bold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
                         >
                           <span className="mr-2">🚪</span> Log Out
                         </button>
@@ -110,7 +110,7 @@ export default function Navbar({ onLogoClick }) {
               ) : (
                 <button
                   onClick={() => setIsAuthModalOpen(true)}
-                  className="text-sm font-semibold text-slate-500 transition-colors duration-200 hover:text-slate-900 dark:text-slate-455 dark:hover:text-white cursor-pointer"
+                  className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 transition-colors duration-200 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-[#D4FF00] cursor-pointer"
                 >
                   Login
                 </button>
@@ -119,7 +119,7 @@ export default function Navbar({ onLogoClick }) {
 
             {/* Your Bag Button */}
             <button
-              className="relative flex items-center space-x-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700 transition-all duration-300 hover:border-violet-500/50 hover:bg-white hover:text-violet-600 hover:shadow-[0_0_15px_rgba(139,92,246,0.1)] dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200 dark:hover:border-violet-500/50 dark:hover:bg-slate-900 dark:hover:text-white dark:hover:shadow-[0_0_15px_rgba(139,92,246,0.15)] group"
+              className="relative flex items-center space-x-2 rounded-xl bg-indigo-600 text-white dark:bg-[#D4FF00] dark:text-black px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider shadow-md transition-all duration-300 hover:bg-indigo-500 dark:hover:bg-[#c2eb00] hover:shadow-lg dark:hover:shadow-[0_0_20px_rgba(212,255,0,0.4)] group cursor-pointer"
               onClick={() => setIsBagOpen(true)}
             >
               {/* Shopping Bag Icon */}
@@ -127,9 +127,9 @@ export default function Navbar({ onLogoClick }) {
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
-                strokeWidth="2"
+                strokeWidth="2.5"
                 stroke="currentColor"
-                className="h-4.5 w-4.5 text-slate-500 transition-colors duration-200 group-hover:text-violet-600 dark:text-slate-400 dark:group-hover:text-violet-400"
+                className="h-4 w-4 text-white dark:text-black"
               >
                 <path
                   strokeLinecap="round"
@@ -140,10 +140,10 @@ export default function Navbar({ onLogoClick }) {
               <span>Your Bag</span>
 
               {/* Interactive Count Badge */}
-              <span className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-bold transition-all duration-300 ${
+              <span className={`flex h-5 min-w-5 items-center justify-center rounded-md px-1.5 text-[11px] font-black transition-all duration-300 ${
                 bagCount > 0
-                  ? "bg-violet-600 text-white shadow-[0_0_8px_rgba(139,92,246,0.6)] animate-bounce"
-                  : "bg-slate-200 text-slate-650 dark:bg-slate-800 dark:text-slate-450"
+                  ? "bg-white text-indigo-600 dark:bg-black dark:text-[#D4FF00]"
+                  : "bg-white/20 text-white dark:bg-black/20 dark:text-black/70"
               }`}>
                 {bagCount}
               </span>

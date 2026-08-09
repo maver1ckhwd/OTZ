@@ -84,12 +84,12 @@ export default function LeadPopup() {
       ></div>
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl p-8 shadow-2xl flex flex-col animate-scale-up dark:bg-slate-900 dark:border-slate-800 transition-colors duration-200">
+      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl p-8 shadow-2xl flex flex-col animate-scale-up dark:bg-[#0A0A0A] dark:border-white/10 transition-colors duration-200">
         
         {/* Close Button */}
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-slate-900 p-2 rounded-xl hover:bg-slate-100 dark:text-slate-500 dark:hover:text-white dark:hover:bg-slate-800 transition-colors z-20 border border-slate-100 dark:border-slate-800/80"
+          className="absolute top-4 right-4 text-slate-400 hover:text-slate-900 p-2 rounded-xl hover:bg-slate-100 dark:text-slate-500 dark:hover:text-white dark:hover:bg-slate-900 transition-colors z-20 border border-slate-200 dark:border-white/10"
           title="Close modal"
           aria-label="Close modal"
         >
@@ -110,26 +110,26 @@ export default function LeadPopup() {
         </button>
 
         {isSuccess ? (
-          <div className="flex flex-col items-center justify-center py-8 text-center space-y-4">
-            <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-950/50 rounded-full flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-3xl animate-bounce">
+          <div className="flex flex-col items-center justify-center py-8 text-center space-y-4 font-mono">
+            <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/30 rounded-full flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-3xl animate-bounce">
               ✓
             </div>
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-              Thank you!
+            <h3 className="text-2xl font-serif text-slate-900 dark:text-white">
+              Thank You!
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              We'll be in touch shortly.
+            <p className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              We'll be in touch with your custom media deck.
             </p>
           </div>
         ) : (
           <div className="flex flex-col space-y-6">
             {/* Header */}
             <div className="space-y-2">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white leading-snug">
-                Looking for the Perfect Campaign Match?
+              <h2 className="text-2xl font-serif text-slate-900 dark:text-white leading-snug">
+                Looking for the <span className="font-serif italic text-indigo-600 dark:text-[#D4FF00]">Perfect Match</span>?
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Leave your details and our growth experts will curate a custom media deck tailored specifically to your brand and budget goals.
+              <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 leading-relaxed">
+                Leave your details and our growth experts will curate a custom media deck tailored to your brand goals.
               </p>
             </div>
 
@@ -144,20 +144,20 @@ export default function LeadPopup() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder=" "
-                  className={`peer block w-full px-4 pt-6 pb-2 text-sm text-slate-900 bg-slate-50 border rounded-2xl appearance-none dark:text-white dark:bg-slate-950/40 focus:outline-none focus:ring-0 focus:border-violet-500 transition-all ${
+                  className={`peer block w-full px-4 pt-6 pb-2 text-sm text-slate-900 bg-slate-50 border rounded-2xl appearance-none dark:text-white dark:bg-[#121212] focus:outline-none focus:ring-0 focus:border-indigo-500 dark:focus:border-[#D4FF00] transition-all font-sans ${
                     errors.name
-                      ? "border-red-500 dark:border-red-550 focus:border-red-500"
-                      : "border-slate-200 dark:border-slate-800"
+                      ? "border-red-500 dark:border-red-500 focus:border-red-500"
+                      : "border-slate-200 dark:border-white/10"
                   }`}
                 />
                 <label
                   htmlFor="lead-name"
-                  className="absolute text-sm text-slate-400 dark:text-slate-500 duration-250 transform -translate-y-3 scale-75 top-4 z-10 origin-[0] left-4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-3 peer-focus:text-violet-500 dark:peer-focus:text-violet-400 pointer-events-none transition-all"
+                  className="absolute text-xs font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 duration-250 transform -translate-y-3 scale-75 top-4 z-10 origin-[0] left-4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-3 peer-focus:text-indigo-600 dark:peer-focus:text-[#D4FF00] pointer-events-none transition-all"
                 >
                   Name
                 </label>
                 {errors.name && (
-                  <p className="text-[10px] text-red-500 dark:text-red-400 mt-1 pl-1">
+                  <p className="text-[10px] font-mono text-red-500 dark:text-red-400 mt-1 pl-1">
                     {errors.name}
                   </p>
                 )}
@@ -172,20 +172,20 @@ export default function LeadPopup() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder=" "
-                  className={`peer block w-full px-4 pt-6 pb-2 text-sm text-slate-900 bg-slate-50 border rounded-2xl appearance-none dark:text-white dark:bg-slate-950/40 focus:outline-none focus:ring-0 focus:border-violet-500 transition-all ${
+                  className={`peer block w-full px-4 pt-6 pb-2 text-sm text-slate-900 bg-slate-50 border rounded-2xl appearance-none dark:text-white dark:bg-[#121212] focus:outline-none focus:ring-0 focus:border-indigo-500 dark:focus:border-[#D4FF00] transition-all font-mono ${
                     errors.email
-                      ? "border-red-500 dark:border-red-550 focus:border-red-500"
-                      : "border-slate-200 dark:border-slate-800"
+                      ? "border-red-500 dark:border-red-500 focus:border-red-500"
+                      : "border-slate-200 dark:border-white/10"
                   }`}
                 />
                 <label
                   htmlFor="lead-email"
-                  className="absolute text-sm text-slate-400 dark:text-slate-500 duration-250 transform -translate-y-3 scale-75 top-4 z-10 origin-[0] left-4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-3 peer-focus:text-violet-500 dark:peer-focus:text-violet-400 pointer-events-none transition-all"
+                  className="absolute text-xs font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 duration-250 transform -translate-y-3 scale-75 top-4 z-10 origin-[0] left-4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-3 peer-focus:text-indigo-600 dark:peer-focus:text-[#D4FF00] pointer-events-none transition-all"
                 >
                   Email Address
                 </label>
                 {errors.email && (
-                  <p className="text-[10px] text-red-500 dark:text-red-400 mt-1 pl-1">
+                  <p className="text-[10px] font-mono text-red-500 dark:text-red-400 mt-1 pl-1">
                     {errors.email}
                   </p>
                 )}
@@ -200,20 +200,20 @@ export default function LeadPopup() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder=" "
-                  className={`peer block w-full px-4 pt-6 pb-2 text-sm text-slate-900 bg-slate-50 border rounded-2xl appearance-none dark:text-white dark:bg-slate-950/40 focus:outline-none focus:ring-0 focus:border-violet-500 transition-all ${
+                  className={`peer block w-full px-4 pt-6 pb-2 text-sm text-slate-900 bg-slate-50 border rounded-2xl appearance-none dark:text-white dark:bg-[#121212] focus:outline-none focus:ring-0 focus:border-indigo-500 dark:focus:border-[#D4FF00] transition-all font-mono ${
                     errors.phone
-                      ? "border-red-500 dark:border-red-550 focus:border-red-500"
-                      : "border-slate-200 dark:border-slate-800"
+                      ? "border-red-500 dark:border-red-500 focus:border-red-500"
+                      : "border-slate-200 dark:border-white/10"
                   }`}
                 />
                 <label
                   htmlFor="lead-phone"
-                  className="absolute text-sm text-slate-400 dark:text-slate-500 duration-250 transform -translate-y-3 scale-75 top-4 z-10 origin-[0] left-4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-3 peer-focus:text-violet-500 dark:peer-focus:text-violet-400 pointer-events-none transition-all"
+                  className="absolute text-xs font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 duration-250 transform -translate-y-3 scale-75 top-4 z-10 origin-[0] left-4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-3 peer-focus:text-indigo-600 dark:peer-focus:text-[#D4FF00] pointer-events-none transition-all"
                 >
                   Phone Number
                 </label>
                 {errors.phone && (
-                  <p className="text-[10px] text-red-500 dark:text-red-400 mt-1 pl-1">
+                  <p className="text-[10px] font-mono text-red-500 dark:text-red-400 mt-1 pl-1">
                     {errors.phone}
                   </p>
                 )}
@@ -222,7 +222,7 @@ export default function LeadPopup() {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full mt-2 py-3 px-4 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-bold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform active:scale-[0.98] text-sm cursor-pointer"
+                className="w-full mt-2 py-3.5 px-4 bg-indigo-600 text-white dark:bg-[#D4FF00] dark:text-black font-mono text-xs font-bold uppercase tracking-wider rounded-2xl shadow-lg hover:bg-indigo-500 dark:hover:bg-[#c2eb00] hover:shadow-indigo-600/30 dark:hover:shadow-[0_0_20px_rgba(212,255,0,0.4)] transition-all duration-300 cursor-pointer"
               >
                 Get Free Recommendations
               </button>

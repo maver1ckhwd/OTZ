@@ -5,16 +5,16 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState("dark");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Read theme from localStorage or default to light
+    // Read theme from localStorage or default to dark
     const storedTheme = localStorage.getItem("theme");
     if (storedTheme) {
       setTheme(storedTheme);
     } else {
-      setTheme("light");
+      setTheme("dark");
     }
     setMounted(true);
   }, []);

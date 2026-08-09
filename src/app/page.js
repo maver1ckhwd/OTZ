@@ -3,9 +3,11 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import MarqueeTicker from "@/components/MarqueeTicker";
 import BagDrawer from "@/components/BagDrawer";
 import MediaDetailModal from "@/components/MediaDetailModal";
 import CompareModal from "@/components/CompareModal";
+import MediaPlanner from "@/components/MediaPlanner";
 import { mockAdvertisingAssets } from "@/data/mockData";
 import { useBag } from "@/context/BagContext";
 import { taxonomy, categoryMetadata } from "@/data/structureData";
@@ -58,6 +60,7 @@ export default function Home() {
 
   // Three Pillars Navigation State
   const [mainPillar, setMainPillar] = React.useState("landing"); // 'landing', 'buying', 'planning'
+  const [isBuyingCardFlipped, setIsBuyingCardFlipped] = React.useState(false);
 
   // Media Planning Wizard State
   const [planningProductType, setPlanningProductType] = React.useState("");
@@ -82,6 +85,15 @@ export default function Home() {
     if (typeof window !== "undefined" && window.history) {
       window.history.pushState({ view, category, subCategory }, "");
     }
+  };
+
+  const handleCategorySelect = (catId) => {
+    setSelectedCategory(catId);
+    setMainPillar("buying");
+    setCurrentView("subcategories");
+    const exploreSec = document.getElementById("explore");
+    if (exploreSec) exploreSec.scrollIntoView({ behavior: "smooth" });
+    pushViewState("subcategories", catId, null);
   };
 
   // Popstate navigation sync listener
@@ -365,7 +377,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 selection:bg-violet-500 selection:text-white transition-colors duration-200">
+    <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-slate-900 dark:bg-[#080808] dark:text-slate-100 selection:bg-indigo-500 selection:text-white transition-colors duration-200">
       {/* Navbar Component */}
       <Navbar onLogoClick={handleResetFilters} />
 
@@ -381,21 +393,25 @@ export default function Home() {
           setLocationQuery={setLocationQuery}
         />
 
-        {/* Assets Listing Section */}
+        {/* Sleek High-Trust Marquee Ticker directly below Hero */}
+        <MarqueeTicker />
+
+        {/* Core Operational Pillars Bento Grid Section */}
         {mainPillar === "landing" ? (
-          <section id="explore" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-            <div className="space-y-8 animate-fade-in text-center max-w-5xl mx-auto py-6">
-              <div className="mb-10">
-                <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+          <section id="explore" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+            <div className="space-y-10 animate-fade-in max-w-6xl mx-auto py-4">
+              <div className="text-center max-w-3xl mx-auto">
+                <h2 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl font-display">
                   Orchestrate Your Brand Presence
                 </h2>
-                <p className="mt-3 text-base text-slate-500 dark:text-slate-400 max-w-2xl mx-auto sm:text-md">
-                  Select one of our core operational engines to browse inventory, compile strategy packages, or oversee creatives.
+                <p className="mt-4 text-base font-medium text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Engineered for agency professionals and growth leaders. Select an engine below to explore active inventory, build AI strategy plans, or manage production.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {/* Media Buying Card */}
+              {/* Bento Grid Layout */}
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
+                {/* Media Buying Bento Card (Wide Span - 7 Cols) */}
                 <div
                   onClick={() => {
                     setMainPillar("buying");
@@ -404,28 +420,53 @@ export default function Home() {
                     if (exploreSec) exploreSec.scrollIntoView({ behavior: "smooth" });
                     pushViewState("categories", null, null);
                   }}
-                  className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-8 shadow-md hover:shadow-xl dark:border-slate-800/80 dark:bg-slate-900/60 dark:backdrop-blur-md transition-all duration-300 hover:border-violet-500/40 hover:-translate-y-1.5 cursor-pointer"
+                  className="group relative md:col-span-7 flex flex-col justify-between rounded-3xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#121212] p-8 lg:p-10 shadow-xl backdrop-blur-lg transition-all duration-300 hover:border-indigo-500/50 dark:hover:border-[#D4FF00]/50 hover:shadow-xl dark:hover:shadow-[0_0_30px_rgba(212,255,0,0.15)] hover:-translate-y-1.5 cursor-pointer overflow-hidden"
                 >
-                  <div className="flex flex-col items-center text-center">
-                    <div className="relative mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-50 text-violet-600 dark:bg-violet-950/40 dark:text-violet-400 group-hover:scale-110 transition-transform duration-300">
-                      <span className="text-3xl">🛒</span>
-                      <div className="absolute inset-0 rounded-2xl bg-violet-400/10 dark:bg-violet-400/20 blur-sm group-hover:blur-md transition-all"></div>
+                  {/* Glowing background accent */}
+                  <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-indigo-500/10 dark:bg-[#D4FF00]/10 blur-3xl group-hover:bg-indigo-500/20 dark:group-hover:bg-[#D4FF00]/20 transition-all"></div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-8">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 dark:bg-[#D4FF00]/10 dark:border-[#D4FF00]/30 text-2xl group-hover:scale-110 transition-transform duration-300">
+                        🛒
+                      </div>
+                      <span className="rounded-none border border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-[#D4FF00]/30 dark:bg-[#D4FF00]/10 dark:text-[#D4FF00] px-3 py-1 text-xs font-mono font-extrabold uppercase tracking-widest">
+                        ⚡ Direct Catalog Access
+                      </span>
                     </div>
-                    <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+
+                    <h3 className="text-3xl font-serif tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-[#D4FF00] transition-colors">
                       Media Buying
                     </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                      Browse, compare, and instantly secure ad spaces across our entire multi-channel inventory.
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-350">
+                      Instantly discover, compare, and reserve verified ad placements across billboards, transit, digital networks, and cinema spots in real-time.
                     </p>
+
+                    {/* Micro-features pill list */}
+                    <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-wider">
+                      <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1">
+                        ✓ Instant Booking
+                      </span>
+                      <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1">
+                        ✓ Matrix Filter
+                      </span>
+                      <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1">
+                        ✓ 3-Way Compare
+                      </span>
+                    </div>
                   </div>
-                  <div className="mt-8 flex justify-center">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400 group-hover:gap-2.5 transition-all">
+
+                  <div className="mt-10 flex items-center justify-between border-t border-slate-100 dark:border-white/10 pt-6">
+                    <span className="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                      Multi-Channel Inventory
+                    </span>
+                    <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-[#D4FF00] group-hover:translate-x-1 transition-transform">
                       Explore Inventory &rarr;
                     </span>
                   </div>
                 </div>
 
-                {/* Media Planning Card */}
+                {/* Media Planning Bento Card (Wide Span - 5 Cols) */}
                 <div
                   onClick={() => {
                     setMainPillar("planning");
@@ -434,52 +475,74 @@ export default function Home() {
                     if (exploreSec) exploreSec.scrollIntoView({ behavior: "smooth" });
                     pushViewState("planning", null, null);
                   }}
-                  className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-8 shadow-md hover:shadow-xl dark:border-slate-800/80 dark:bg-slate-900/60 dark:backdrop-blur-md transition-all duration-300 hover:border-emerald-500/40 hover:-translate-y-1.5 cursor-pointer"
+                  className="group relative md:col-span-5 flex flex-col justify-between rounded-3xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#121212] p-8 lg:p-10 shadow-xl backdrop-blur-lg transition-all duration-300 hover:border-indigo-500/50 dark:hover:border-[#D4FF00]/50 hover:shadow-xl dark:hover:shadow-[0_0_30px_rgba(212,255,0,0.15)] hover:-translate-y-1.5 cursor-pointer overflow-hidden"
                 >
-                  <div className="flex flex-col items-center text-center">
-                    <div className="relative mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-300">
-                      <span className="text-3xl">🎯</span>
-                      <div className="absolute inset-0 rounded-2xl bg-emerald-400/10 dark:bg-emerald-400/20 blur-sm group-hover:blur-md transition-all"></div>
+                  {/* Glowing background accent */}
+                  <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-indigo-500/10 dark:bg-[#D4FF00]/10 blur-3xl group-hover:bg-indigo-500/20 dark:group-hover:bg-[#D4FF00]/20 transition-all"></div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-8">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 dark:bg-[#D4FF00]/10 dark:border-[#D4FF00]/30 text-2xl group-hover:scale-110 transition-transform duration-300">
+                        🎯
+                      </div>
+                      <span className="rounded-none border border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-[#D4FF00]/30 dark:bg-[#D4FF00]/10 dark:text-[#D4FF00] px-3 py-1 text-xs font-mono font-extrabold uppercase tracking-widest">
+                        🎯 Smart Budget Allocator
+                      </span>
                     </div>
-                    <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+
+                    <h3 className="text-3xl font-serif tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-[#D4FF00] transition-colors">
                       Media Planning
                     </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                      Build your custom strategy. Tell us your goals, budget, and audience to discover the perfect media mix.
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-350">
+                      Configure product sector, target vertical, and budget cap to automatically calculate optimized campaign strategies.
                     </p>
+
+                    <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-wider">
+                      <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1">
+                        ✓ Budget Optimization
+                      </span>
+                      <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1">
+                        ✓ Multi-Month Strategy
+                      </span>
+                    </div>
                   </div>
-                  <div className="mt-8 flex justify-center">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 group-hover:gap-2.5 transition-all">
+
+                  <div className="mt-10 flex items-center justify-between border-t border-slate-100 dark:border-white/10 pt-6">
+                    <span className="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                      Custom Strategy
+                    </span>
+                    <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-[#D4FF00] group-hover:translate-x-1 transition-transform">
                       Design Campaign &rarr;
                     </span>
                   </div>
                 </div>
 
-                {/* Media Production Card */}
+                {/* Media Production Bento Card (Full Width Span - 12 Cols) */}
                 <div
-                  className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-8 shadow-md dark:border-slate-800/80 dark:bg-slate-900/60 dark:backdrop-blur-md transition-all duration-300 overflow-hidden cursor-not-allowed select-none"
+                  className="group relative md:col-span-12 flex flex-col md:flex-row items-center justify-between rounded-3xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-[#121212]/60 p-8 shadow-lg backdrop-blur-lg transition-all duration-300 overflow-hidden cursor-not-allowed select-none"
                 >
-                  <div className="absolute inset-0 bg-slate-950/0 backdrop-blur-0 opacity-0 group-hover:bg-slate-950/40 group-hover:backdrop-blur-[2px] group-hover:opacity-100 transition-all duration-300 flex items-center justify-center z-10">
-                    <span className="bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold text-xs uppercase tracking-widest px-4.5 py-2.5 rounded-2xl shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 select-none">
-                      🎬 Coming Soon
-                    </span>
+                  <div className="flex items-center gap-6">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-500 text-3xl flex-shrink-0">
+                      🎨
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <h3 className="text-2xl font-serif text-slate-900 dark:text-white">
+                          Media Production & Creative Suite
+                        </h3>
+                        <span className="rounded-none border border-amber-500/30 bg-amber-500/10 px-3 py-0.5 text-[10px] font-mono font-extrabold uppercase tracking-widest text-amber-400">
+                          🎬 Coming Soon
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+                        Scriptwriting, high-definition video rendering, banner sizing for DOOH, and full agency production pipeline oversight.
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="flex flex-col items-center text-center">
-                    <div className="relative mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400 group-hover:scale-105 transition-transform duration-300">
-                      <span className="text-3xl">🎨</span>
-                      <div className="absolute inset-0 rounded-2xl bg-amber-400/10 dark:bg-amber-400/20 blur-sm"></div>
-                    </div>
-                    <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                      Media Production
-                    </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                      Creative execution, scriptwriting, and production management.
-                    </p>
-                  </div>
-                  <div className="mt-8 flex justify-center">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                      Coming Soon
+                  <div className="mt-6 md:mt-0 flex-shrink-0">
+                    <span className="inline-flex items-center gap-2 rounded-lg bg-slate-100 dark:bg-slate-900 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800">
+                      🔒 Module Under Development
                     </span>
                   </div>
                 </div>
@@ -487,422 +550,13 @@ export default function Home() {
             </div>
           </section>
         ) : mainPillar === "planning" ? (
-          <section id="explore" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-            <div className="space-y-8 animate-fade-in max-w-4xl mx-auto py-6">
-              {/* Back breadcrumb */}
-              <div className="flex items-center justify-between">
-                <button
-                  onClick={() => {
-                    setMainPillar("landing");
-                    pushViewState("home", null, null);
-                  }}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-350 dark:hover:bg-slate-900 dark:hover:text-white transition-all cursor-pointer"
-                >
-                  &larr; Back to Core Pillars
-                </button>
-              </div>
-
-              {planningStep === 1 ? (
-                /* Step 1: Input wizard form */
-                <form
-                  onSubmit={generatePlanningRecommendation}
-                  className="rounded-3xl border border-slate-200 bg-white p-8 shadow-md dark:border-slate-800 dark:bg-slate-900/60 dark:backdrop-blur-md space-y-8"
-                >
-                  <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
-                    <h3 className="text-2xl font-black text-slate-900 dark:text-white">
-                      Media Strategy Advisor
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      Configure your campaign requirements to find budget-optimized inventory match options.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {/* Dropdown 1: Product Sector */}
-                    <div className="space-y-3">
-                      <label htmlFor="planning-sector" className="block text-sm font-bold text-slate-800 dark:text-slate-200">
-                        1. Product Sector
-                      </label>
-                      <select
-                        id="planning-sector"
-                        value={planningProductType}
-                        onChange={(e) => setPlanningProductType(e.target.value)}
-                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none focus:border-violet-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 focus:ring-2 focus:ring-violet-500/20 cursor-pointer font-medium"
-                        required
-                      >
-                        <option value="">Select Product Sector...</option>
-                        <option value="News & Infotainment">News & Infotainment</option>
-                        <option value="Food & Hospitality">Food & Hospitality</option>
-                        <option value="Music & Entertainment">Music & Entertainment</option>
-                        <option value="Sports & Gaming">Sports & Gaming</option>
-                        <option value="Wellness & Fitness">Wellness & Fitness</option>
-                        <option value="Medical & Healthcare">Medical & Healthcare</option>
-                        <option value="Travel & Tourism">Travel & Tourism</option>
-                        <option value="Fashion & Lifestyle">Fashion & Lifestyle</option>
-                        <option value="Automobiles">Automobiles</option>
-                        <option value="Real Estate">Real Estate</option>
-                        <option value="Education">Education</option>
-                        <option value="Finance">Finance</option>
-                        <option value="FMCG">FMCG</option>
-                      </select>
-                    </div>
-
-                    {/* Dropdown 2: Target Audience Vertical */}
-                    <div className="space-y-3">
-                      <label htmlFor="planning-audience" className="block text-sm font-bold text-slate-800 dark:text-slate-200">
-                        2. Target Audience Vertical
-                      </label>
-                      <select
-                        id="planning-audience"
-                        value={planningAudience}
-                        onChange={(e) => setPlanningAudience(e.target.value)}
-                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none focus:border-violet-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 focus:ring-2 focus:ring-violet-500/20 cursor-pointer font-medium"
-                        required
-                      >
-                        <option value="">Select Audience Vertical...</option>
-                        <option value="News & Infotainment">News & Infotainment</option>
-                        <option value="Food & Hospitality">Food & Hospitality</option>
-                        <option value="Music & Entertainment">Music & Entertainment</option>
-                        <option value="Sports & Gaming">Sports & Gaming</option>
-                        <option value="Wellness & Fitness">Wellness & Fitness</option>
-                        <option value="Medical & Healthcare">Medical & Healthcare</option>
-                        <option value="Travel & Tourism">Travel & Tourism</option>
-                        <option value="Fashion & Lifestyle">Fashion & Lifestyle</option>
-                        <option value="Automobiles">Automobiles</option>
-                        <option value="Real Estate">Real Estate</option>
-                        <option value="Education">Education</option>
-                        <option value="Finance">Finance</option>
-                      </select>
-                    </div>
-
-                    {/* Input 3: Maximum Budget Allocation */}
-                    <div className="space-y-3">
-                      <label htmlFor="planning-budget" className="block text-sm font-bold text-slate-800 dark:text-slate-200">
-                        3. Maximum Budget Allocation (₹)
-                      </label>
-                      <div className="relative rounded-2xl shadow-sm">
-                        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4.5">
-                          <span className="text-sm font-bold text-slate-450 dark:text-slate-500">₹</span>
-                        </div>
-                        <input
-                          id="planning-budget"
-                          type="number"
-                          value={planningBudget}
-                          onChange={(e) => setPlanningBudget(e.target.value)}
-                          placeholder="e.g. 500000"
-                          min="1000"
-                          className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3.5 pl-9 pr-4 text-sm text-slate-800 outline-none focus:border-violet-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 focus:ring-2 focus:ring-violet-500/20 font-semibold"
-                          required
-                        />
-                      </div>
-                    </div>
-
-                    {/* Input 4: Campaign Duration (Months) */}
-                    <div className="space-y-3">
-                      <label htmlFor="planning-duration" className="block text-sm font-bold text-slate-800 dark:text-slate-200">
-                        4. Campaign Booking Duration
-                      </label>
-                      <select
-                        id="planning-duration"
-                        value={planningDuration}
-                        onChange={(e) => setPlanningDuration(parseInt(e.target.value))}
-                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none focus:border-violet-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 focus:ring-2 focus:ring-violet-500/20 cursor-pointer font-medium"
-                        required
-                      >
-                        {[...Array(12).keys()].map((i) => (
-                          <option key={i + 1} value={i + 1}>
-                            {i + 1} {i + 1 === 1 ? "Month" : "Months"}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Submit Button */}
-                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-                    <button
-                      type="submit"
-                      className="w-full rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-650 px-6 py-4 text-sm font-bold text-white shadow-md hover:from-violet-500 hover:to-indigo-500 hover:shadow-lg hover:shadow-violet-600/20 transition-all cursor-pointer flex items-center justify-center gap-2"
-                    >
-                      <span>🚀</span> Generate Strategy Plan
-                    </button>
-                  </div>
-                </form>
-              ) : (
-                /* Step 2: Recommendations results */
-                <div className="space-y-10 animate-fade-in">
-                  {/* Summary Header */}
-                  <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/60 dark:backdrop-blur-md flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                      <h3 className="text-xl font-black text-slate-900 dark:text-white">
-                        Campaign Planning Strategy
-                      </h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-450 mt-1.5">
-                        Parameters: Sector <span className="font-semibold text-slate-750 dark:text-slate-305">"{planningProductType}"</span> &rarr; Target Audience <span className="font-semibold text-slate-750 dark:text-slate-305">"{planningAudience}"</span> over <span className="font-semibold text-slate-750 dark:text-slate-305">{planningResults?.duration} {planningResults?.duration === 1 ? 'month' : 'months'}</span>.
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => {
-                        setPlanningStep(1);
-                        setPlanningResults(null);
-                      }}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:hover:bg-slate-900 px-4.5 py-2 text-xs font-bold text-violet-600 dark:text-violet-400 cursor-pointer transition-colors shadow-sm"
-                    >
-                      ⚙️ Adjust Parameters
-                    </button>
-                  </div>
-
-                  {/* Our Smart Strategic Recommendation Container */}
-                  <div className="rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50/40 via-white to-indigo-50/20 p-6 md:p-8 shadow-lg dark:border-violet-950/40 dark:from-slate-900/60 dark:to-indigo-950/20 dark:backdrop-blur-md space-y-6">
-                    <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-violet-100/60 dark:border-violet-900/40 pb-4 gap-4">
-                      <div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-violet-750 dark:bg-violet-950/60 dark:text-violet-300 border border-violet-200/30">
-                          ✨ AI Engine Select
-                        </span>
-                        <h4 className="text-2xl font-black text-slate-900 dark:text-white mt-2">
-                          Our Smart Strategic Recommendation
-                        </h4>
-                      </div>
-                      {planningResults?.bundle.length > 0 && (
-                        <div className="text-left md:text-right">
-                          <p className="text-[10px] text-slate-450 dark:text-slate-500 uppercase tracking-widest font-extrabold">Total Bundle Cost</p>
-                          <p className="text-2xl font-black text-violet-650 dark:text-violet-400">
-                            ₹{planningResults.totalCost.toLocaleString()}
-                          </p>
-                          <p className="text-[10px] text-slate-400 dark:text-slate-500">
-                            Remaining Budget: ₹{(planningResults.maxBudget - planningResults.totalCost).toLocaleString()}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-
-                    {planningResults?.bundle.length > 0 ? (
-                      <div className="space-y-6">
-                        {/* Bundle Breakdown List */}
-                        <div className="divide-y divide-slate-150 dark:divide-slate-800 bg-white/60 dark:bg-slate-950/30 rounded-2xl border border-slate-150/60 dark:border-slate-850/60 overflow-hidden shadow-inner">
-                          {planningResults.bundle.map((asset) => {
-                            const inBag = isInBag(asset.id);
-                            return (
-                              <div key={asset.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/90 dark:hover:bg-slate-900/40 transition-colors">
-                                <div className="flex items-center gap-4">
-                                  <div 
-                                    className="h-14 w-20 flex-shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-850 cursor-pointer"
-                                    onClick={() => setActiveDetailAsset(asset)}
-                                  >
-                                    <img src={asset.image} alt={asset.title} className="h-full w-full object-cover" />
-                                  </div>
-                                  <div>
-                                    <h5 
-                                      className="text-sm font-bold text-slate-800 dark:text-white hover:text-violet-600 dark:hover:text-violet-300 transition-colors cursor-pointer"
-                                      onClick={() => setActiveDetailAsset(asset)}
-                                    >
-                                      {asset.title}
-                                    </h5>
-                                    <p className="text-[11px] text-slate-455 dark:text-slate-500 flex items-center gap-1 mt-0.5">
-                                      📍 {asset.location} &bull; 📊 {asset.reach}
-                                    </p>
-                                  </div>
-                                </div>
-                                <div className="flex items-center justify-between sm:justify-end gap-6 border-t sm:border-t-0 border-slate-100 dark:border-slate-800/60 pt-2 sm:pt-0">
-                                  <div className="text-left sm:text-right">
-                                    <p className="text-xs font-black text-slate-900 dark:text-white">
-                                      ₹{(asset.price * planningResults.duration * 30).toLocaleString()}
-                                    </p>
-                                    <p className="text-[9px] text-slate-400 dark:text-slate-500">
-                                      ₹{asset.price.toLocaleString()}/day for {planningResults.duration}M
-                                    </p>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      if (inBag) {
-                                        removeFromBag(asset.id);
-                                      } else {
-                                        addToBag(asset);
-                                        updateDuration(asset.id, planningResults.duration);
-                                      }
-                                    }}
-                                    className={`rounded-lg px-3 py-1.5 text-[10px] font-bold tracking-wide transition-all duration-300 cursor-pointer ${
-                                      inBag
-                                        ? "bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-600 hover:text-white dark:bg-rose-950/20 dark:text-rose-400 dark:border-rose-900/30 dark:hover:bg-rose-650"
-                                        : "bg-white text-slate-700 border border-slate-200 hover:border-violet-500/50 hover:bg-violet-600 hover:text-white dark:bg-slate-850 dark:text-slate-200 dark:border-slate-750 dark:hover:bg-violet-600 dark:hover:text-white"
-                                    }`}
-                                  >
-                                    {inBag ? "Remove" : "Add"}
-                                  </button>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-
-                        {/* Bulk Action button */}
-                        <div className="flex justify-end pt-2">
-                          {planningResults.bundle.every((item) => isInBag(item.id)) ? (
-                            <button
-                              type="button"
-                              disabled
-                              className="rounded-2xl bg-emerald-500 text-white shadow-md border border-emerald-400/30 px-6 py-4 text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 cursor-not-allowed opacity-90 font-sans"
-                            >
-                              <span>✓</span> All Items Added to Bag
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                addItemsToBag(planningResults.bundle);
-                                planningResults.bundle.forEach((item) => {
-                                  updateDuration(item.id, planningResults.duration);
-                                });
-                                setIsBagOpen(true);
-                              }}
-                              className="rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-650 hover:from-violet-500 hover:to-indigo-500 text-white shadow-lg shadow-violet-600/20 hover:shadow-xl px-6 py-4 text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer font-sans"
-                            >
-                              <span>💼</span> Add Recommended Package to Bag
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white/40 dark:border-slate-800 dark:bg-slate-950/20 py-12 text-center px-4 font-sans space-y-3">
-                        <span className="text-3xl">⚠️</span>
-                        <h4 className="text-sm font-bold text-slate-850 dark:text-slate-200">
-                          Budget constraints too restrictive
-                        </h4>
-                        <p className="text-xs text-slate-500 dark:text-slate-450 max-w-md leading-relaxed">
-                          We couldn't fit any single asset matching this sector and audience combination within your total budget of **₹{planningResults?.maxBudget.toLocaleString()}** for **{planningResults?.duration} {planningResults?.duration === 1 ? 'month' : 'months'}** (minimum cost per asset: ₹{Math.min(...(planningResults?.allMatches.map(a => a.price * planningResults.duration * 30) || [0])).toLocaleString()}). Try increasing your budget or choosing matching assets manually below.
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Manual Customization Grid */}
-                  <div className="space-y-6 pt-8 border-t border-slate-200 dark:border-slate-800">
-                    <div className="text-center md:text-left">
-                      <h4 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tight">
-                        Explore All Available Matches
-                      </h4>
-                      <p className="text-xs text-slate-500 dark:text-slate-405 mt-1">
-                        Browse through all available advertisement listings for this sector and target vertical. Build a custom campaign mix manually.
-                      </p>
-                    </div>
-
-                    {planningResults?.allMatches && planningResults.allMatches.length > 0 ? (
-                      <div className="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
-                        {planningResults.allMatches.map((asset) => {
-                          const inBag = isInBag(asset.id);
-                          return (
-                            <div
-                              key={asset.id}
-                              className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:border-slate-350 hover:bg-slate-50/50 dark:border-slate-800 dark:bg-slate-900/40 dark:hover:border-slate-700/80 dark:hover:bg-slate-900/60 hover:shadow-[0_10px_30px_rgba(0,0,0,0.05)] dark:hover:shadow-[0_10px_30px_rgba(0,0,0,0.3)] hover:-translate-y-1"
-                            >
-                              {/* Image Container */}
-                              <div
-                                className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-950 cursor-pointer"
-                                onClick={() => setActiveDetailAsset(asset)}
-                              >
-                                <img
-                                  src={asset.image}
-                                  alt={asset.title}
-                                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                  loading="lazy"
-                                />
-                                <span className="absolute top-3 left-3 rounded-full bg-slate-50/90 px-3 py-1 text-xs font-semibold text-violet-750 border border-violet-200/50 backdrop-blur-md dark:bg-slate-950/70 dark:text-violet-300 dark:border-violet-500/20">
-                                  {asset.subCategory || asset.category}
-                                </span>
-                                <span className="absolute bottom-3 left-3 rounded-full bg-emerald-500/90 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-white border border-emerald-400/30 backdrop-blur-sm shadow-sm select-none">
-                                  ✓ Verified Spot
-                                </span>
-                                <div
-                                  className="absolute top-3 right-3 z-10"
-                                  onClick={(e) => e.stopPropagation()}
-                                >
-                                  <label className="flex items-center space-x-1.5 rounded-full bg-slate-900/60 hover:bg-slate-900/85 px-2.5 py-1 text-[11px] font-bold text-white border border-white/20 backdrop-blur-md cursor-pointer transition-colors shadow-sm select-none">
-                                    <input
-                                      type="checkbox"
-                                      checked={selectedCompareAssets.some((item) => item.id === asset.id)}
-                                      onChange={() => toggleCompareAsset(asset)}
-                                      className="h-3.5 w-3.5 rounded border-slate-300 text-violet-600 focus:ring-violet-500 accent-violet-600 cursor-pointer"
-                                    />
-                                    <span>Compare</span>
-                                  </label>
-                                </div>
-                              </div>
-                              {/* Info Container */}
-                              <div className="flex flex-1 flex-col p-6">
-                                <div className="flex-1">
-                                  <p className="text-xs font-medium text-violet-650 dark:text-violet-400 flex items-center mb-1.5">
-                                    <svg
-                                      xmlns="http://www.w3.org/2000/svg"
-                                      fill="none"
-                                      viewBox="0 0 24 24"
-                                      strokeWidth="2"
-                                      stroke="currentColor"
-                                      className="mr-1 h-3.5 w-3.5"
-                                    >
-                                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                                      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                                    </svg>
-                                    {asset.location}
-                                  </p>
-                                  <h3
-                                    className="text-base font-bold text-slate-800 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors cursor-pointer"
-                                    onClick={() => setActiveDetailAsset(asset)}
-                                  >
-                                    {asset.title}
-                                  </h3>
-                                  <p className="mt-2 text-xs text-slate-550 dark:text-slate-400">
-                                    Est. Reach: <span className="font-semibold text-slate-700 dark:text-slate-300">{asset.reach}</span>
-                                  </p>
-                                </div>
-                                <div className="mt-6 flex items-center justify-between border-t border-slate-100 dark:border-slate-850 pt-4">
-                                  <div>
-                                    <p className="text-xs text-slate-450 dark:text-slate-505 font-bold">Estimated Cost</p>
-                                    <p className="text-lg font-black text-slate-900 dark:text-white">
-                                      ₹{(asset.price * planningResults.duration * 30).toLocaleString()}
-                                      <span className="text-xs font-normal text-slate-500 dark:text-slate-400">/total</span>
-                                    </p>
-                                    <p className="text-[10px] text-slate-400 font-medium">₹{asset.price.toLocaleString()}/day</p>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      if (inBag) {
-                                        removeFromBag(asset.id);
-                                      } else {
-                                        addToBag(asset);
-                                        updateDuration(asset.id, planningResults.duration);
-                                      }
-                                    }}
-                                    className={`rounded-xl px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-300 cursor-pointer ${
-                                      inBag
-                                        ? "bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-600 hover:text-white dark:bg-rose-950/30 dark:text-rose-455 dark:border-rose-900/40 dark:hover:bg-rose-650"
-                                        : "bg-white text-slate-700 border border-slate-200 hover:border-violet-500/50 hover:bg-violet-600 hover:text-white dark:bg-slate-805 dark:text-slate-200 dark:border-slate-700 dark:hover:border-violet-500/50 dark:hover:bg-violet-600 dark:hover:text-white"
-                                    }`}
-                                  >
-                                    {inBag ? "Remove from Bag" : "Add to Bag"}
-                                  </button>
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/10 py-20 text-center px-4 font-sans">
-                        <span className="text-3xl">🫙</span>
-                        <h4 className="mt-4 text-sm font-semibold text-slate-900 dark:text-white">
-                          No Matching Placements Found
-                        </h4>
-                        <p className="mt-2 text-xs text-slate-555 dark:text-slate-450 max-w-xs leading-relaxed font-medium">
-                          We couldn't find any advertising assets matching sector **{planningProductType}** and target vertical **{planningAudience}**.
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
+          <section id="explore" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+            <MediaPlanner
+              onBackToLanding={() => {
+                setMainPillar("landing");
+                pushViewState("home", null, null);
+              }}
+            />
           </section>
         ) : (
           <section id="explore" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
@@ -913,7 +567,7 @@ export default function Home() {
                   setMainPillar("landing");
                   pushViewState("home", null, null);
                 }}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-350 dark:hover:bg-slate-900 dark:hover:text-white transition-all cursor-pointer animate-fade-in"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 dark:border-white/10 dark:bg-[#121212] dark:text-slate-300 dark:hover:bg-[#1a1a1a] dark:hover:text-white transition-all cursor-pointer animate-fade-in"
               >
                 &larr; Back to Core Pillars
               </button>
@@ -1068,11 +722,11 @@ export default function Home() {
                     return (
                       <div
                         key={asset.id}
-                        className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:border-slate-300 hover:bg-slate-50/50 dark:border-slate-800 dark:bg-slate-900/40 dark:hover:border-slate-700/80 dark:hover:bg-slate-900/60 hover:shadow-[0_10px_30px_rgba(0,0,0,0.05)] dark:hover:shadow-[0_10px_30px_rgba(0,0,0,0.3)] hover:-translate-y-1"
+                        className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-300 hover:border-indigo-500/50 hover:shadow-xl dark:border-slate-800/90 dark:bg-[#111726]/90 dark:hover:border-indigo-500/50 dark:hover:bg-[#151c2e] hover:-translate-y-1"
                       >
-                        {/* Image Container */}
+                        {/* Image Container with Inner Shadow */}
                         <div
-                          className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-950 cursor-pointer"
+                          className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-[#090D16] cursor-pointer shadow-inner"
                           onClick={() => setActiveDetailAsset(asset)}
                         >
                           <img
@@ -1082,26 +736,31 @@ export default function Home() {
                             loading="lazy"
                           />
                           {/* Category Badge */}
-                          <span className="absolute top-3 left-3 rounded-full bg-slate-50/90 px-3 py-1 text-xs font-semibold text-violet-700 border border-violet-200/50 backdrop-blur-md dark:bg-slate-950/70 dark:text-violet-300 dark:border-violet-500/20">
+                          <span className="absolute top-3 left-3 rounded-full bg-slate-900/80 px-3 py-1 text-[11px] font-bold text-indigo-300 border border-indigo-500/30 backdrop-blur-md">
                             {asset.subCategory || asset.category}
                           </span>
 
-                          {/* Verified Trust Badge */}
-                          <span className="absolute bottom-3 left-3 rounded-full bg-emerald-500/90 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-white border border-emerald-400/30 backdrop-blur-sm shadow-sm select-none">
-                            ✓ Verified Spot
-                          </span>
+                          {/* Micro Badges */}
+                          <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-1.5 z-10">
+                            <span className="rounded-full bg-emerald-500/95 px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-white border border-emerald-400/30 backdrop-blur-sm shadow-xs select-none">
+                              ✓ Verified Execution
+                            </span>
+                            <span className="rounded-full bg-slate-900/80 px-2 py-0.5 text-[9px] font-bold text-indigo-300 border border-indigo-500/30 backdrop-blur-sm shadow-xs select-none">
+                              ⚡ Fast Fulfillment
+                            </span>
+                          </div>
 
                           {/* Compare Checkbox */}
                           <div
                             className="absolute top-3 right-3 z-10"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <label className="flex items-center space-x-1.5 rounded-full bg-slate-900/60 hover:bg-slate-900/85 px-2.5 py-1 text-[11px] font-bold text-white border border-white/20 backdrop-blur-md cursor-pointer transition-colors shadow-sm select-none">
+                            <label className="flex items-center space-x-1.5 rounded-full bg-slate-900/70 hover:bg-slate-900/90 px-2.5 py-1 text-[11px] font-bold text-white border border-white/20 backdrop-blur-md cursor-pointer transition-colors shadow-sm select-none">
                               <input
                                 type="checkbox"
                                 checked={selectedCompareAssets.some((item) => item.id === asset.id)}
                                 onChange={() => toggleCompareAsset(asset)}
-                                className="h-3.5 w-3.5 rounded border-slate-300 text-violet-600 focus:ring-violet-500 accent-violet-600 cursor-pointer"
+                                className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 accent-indigo-600 cursor-pointer"
                               />
                               <span>Compare</span>
                             </label>
@@ -1112,14 +771,14 @@ export default function Home() {
                         <div className="flex flex-1 flex-col p-6">
                           <div className="flex-1">
                             {/* Location */}
-                            <p className="text-xs font-medium text-violet-600 dark:text-violet-400 flex items-center mb-1.5">
+                            <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400 flex items-center mb-1.5">
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 strokeWidth="2"
                                 stroke="currentColor"
-                                className="mr-1 h-3.5 w-3.5"
+                                className="mr-1 h-3.5 w-3.5 text-indigo-500"
                               >
                                 <path
                                   strokeLinecap="round"
@@ -1136,7 +795,7 @@ export default function Home() {
                             </p>
                             {/* Title */}
                             <h3
-                              className="text-base font-bold text-slate-800 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors cursor-pointer"
+                              className="text-base font-bold text-slate-800 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors cursor-pointer"
                               onClick={() => setActiveDetailAsset(asset)}
                             >
                               {asset.title}
@@ -1149,9 +808,9 @@ export default function Home() {
                           </div>
 
                           {/* Pricing and Action */}
-                          <div className="mt-6 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
+                          <div className="mt-6 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 pt-4">
                             <div>
-                              <p className="text-xs text-slate-500 dark:text-slate-550">Price per slot</p>
+                              <p className="text-xs text-slate-400 dark:text-slate-500 font-bold">Price per slot</p>
                               <p className="text-lg font-black text-slate-900 dark:text-white">
                                 ₹{asset.price.toLocaleString()}
                                 <span className="text-xs font-normal text-slate-500 dark:text-slate-400">/day</span>
@@ -1166,7 +825,7 @@ export default function Home() {
                               className={`rounded-xl px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-300 ${
                                 inBag
                                   ? "bg-emerald-50 text-emerald-600 border border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/40 cursor-not-allowed"
-                                  : "bg-white text-slate-700 border border-slate-200 hover:border-violet-500/50 hover:bg-violet-600 hover:text-white dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:border-violet-500/50 dark:hover:bg-violet-600 dark:hover:text-white"
+                                  : "bg-slate-100 text-slate-800 border border-slate-200 hover:border-indigo-500/50 hover:bg-indigo-600 hover:text-white dark:bg-slate-800/80 dark:text-slate-200 dark:border-slate-700 dark:hover:border-indigo-500/50 dark:hover:bg-indigo-600 dark:hover:text-white"
                               }`}
                             >
                               {inBag ? "Added" : "Add to Bag"}
@@ -1194,15 +853,15 @@ export default function Home() {
                           setCurrentView("subcategories");
                           pushViewState("subcategories", cat, null);
                         }}
-                        className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:border-violet-500/40 hover:bg-violet-50/20 dark:border-slate-800 dark:bg-slate-900/40 dark:hover:border-violet-500/20 dark:hover:bg-violet-950/20 hover:-translate-y-1 cursor-pointer w-[calc(50%-8px)] sm:w-[calc(33.33%-12px)] lg:w-[calc(20%-13px)] flex-shrink-0"
+                        className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:border-indigo-500/50 hover:bg-indigo-50/20 dark:border-white/10 dark:bg-[#121212] dark:hover:border-[#D4FF00]/40 dark:hover:bg-[#D4FF00]/5 hover:-translate-y-1 cursor-pointer w-[calc(50%-8px)] sm:w-[calc(33.33%-12px)] lg:w-[calc(20%-13px)] flex-shrink-0"
                       >
                         <span className="text-3xl mb-3 transform group-hover:scale-110 transition-transform duration-300">
                           {meta.icon}
                         </span>
-                        <span className="text-[11px] font-black uppercase tracking-wider text-slate-750 group-hover:text-violet-650 dark:text-slate-300 dark:group-hover:text-violet-400">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-[#D4FF00]">
                           {cat}
                         </span>
-                        <span className="text-[9px] font-semibold text-slate-400 mt-1 dark:text-slate-505">
+                        <span className="text-[10px] font-mono text-slate-500 mt-1 dark:text-slate-400">
                           {itemCount} {itemCount === 1 ? 'Slot' : 'Slots'}
                         </span>
                       </div>
@@ -1220,9 +879,9 @@ export default function Home() {
                         setCurrentView("categories");
                         pushViewState("categories", null, null);
                       }}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 shadow-sm hover:bg-slate-50 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 transition-all cursor-pointer"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4 text-indigo-600 dark:text-[#D4FF00]">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 12h-15m0 0l6.75 6.75M4.5 12l6.75-6.75" />
                       </svg>
                       <span>← Back to Categories</span>
@@ -1242,15 +901,15 @@ export default function Home() {
                             setCurrentView("intersection");
                             pushViewState("intersection", selectedCategory, sub);
                           }}
-                          className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:border-violet-500/40 hover:bg-violet-50/20 dark:border-slate-800 dark:bg-slate-900/40 dark:hover:border-violet-500/20 dark:hover:bg-violet-950/20 hover:-translate-y-1 cursor-pointer"
+                          className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:border-indigo-500/50 hover:bg-indigo-50/20 dark:border-white/10 dark:bg-[#121212] dark:hover:border-[#D4FF00]/40 dark:hover:bg-[#D4FF00]/5 hover:-translate-y-1 cursor-pointer"
                         >
                           <span className="text-3xl mb-3 transform group-hover:scale-110 transition-transform duration-300">
                             {icon}
                           </span>
-                          <span className="text-[11px] font-black uppercase tracking-wider text-slate-750 group-hover:text-violet-650 dark:text-slate-300 dark:group-hover:text-violet-400">
+                          <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-[#D4FF00]">
                             {sub}
                           </span>
-                          <span className="text-[9px] font-semibold text-slate-400 mt-1 dark:text-slate-550">
+                          <span className="text-[10px] font-mono text-slate-500 mt-1 dark:text-slate-400">
                             {subItemCount} {subItemCount === 1 ? 'Placement' : 'Placements'}
                           </span>
                         </div>
@@ -1269,40 +928,40 @@ export default function Home() {
                         setCurrentView("subcategories");
                         pushViewState("subcategories", selectedCategory, null);
                       }}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 shadow-sm hover:bg-slate-50 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 transition-all cursor-pointer"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4 text-indigo-600 dark:text-[#D4FF00]">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 12h-15m0 0l6.75 6.75M4.5 12l6.75-6.75" />
                       </svg>
                       <span>← Back to {selectedCategory} Subcategories</span>
                     </button>
                   </div>
 
-                  <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-md dark:border-slate-800 dark:bg-slate-900/60 dark:backdrop-blur-md space-y-8">
-                    <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-650 dark:text-violet-400">
+                  <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-md dark:border-white/10 dark:bg-[#121212] space-y-8">
+                    <div className="border-b border-slate-200 dark:border-white/10 pb-4">
+                      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-[#D4FF00]">
                         <span>{subcategoryIcons[selectedSubCategory] || "📁"}</span>
                         <span>{selectedSubCategory} Campaign Matcher</span>
                       </div>
-                      <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-1">
+                      <h3 className="text-2xl font-serif text-slate-900 dark:text-white mt-1">
                         Configure Your Campaign Match
                       </h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">
                         Select your business vertical matrix mapping to unlock the best-fit advertisement placements.
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Dropdown 1: Select Your Product Sector */}
-                      <div className="space-y-3">
-                        <label htmlFor="sector-select" className="block text-sm font-bold text-slate-800 dark:text-slate-200">
-                          Select Your Product Sector
+                      <div className="space-y-3 font-mono">
+                        <label htmlFor="sector-select" className="block text-xs uppercase tracking-wider font-bold text-slate-700 dark:text-slate-300">
+                          Product Sector
                         </label>
                         <select
                           id="sector-select"
                           value={selectedProductSector}
                           onChange={(e) => setSelectedProductSector(e.target.value)}
-                          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 cursor-pointer"
+                          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-xs text-slate-800 outline-none focus:border-indigo-500 dark:focus:border-[#D4FF00] dark:border-white/10 dark:bg-[#0A0A0A] dark:text-slate-200 cursor-pointer"
                         >
                           <option value="">Select Product Sector...</option>
                           <option value="News & Infotainment">News & Infotainment</option>
@@ -1322,15 +981,15 @@ export default function Home() {
                       </div>
 
                       {/* Dropdown 2: Select Target Audience Vertical */}
-                      <div className="space-y-3">
-                        <label htmlFor="audience-select" className="block text-sm font-bold text-slate-800 dark:text-slate-200">
-                          Select Target Audience Vertical
+                      <div className="space-y-3 font-mono">
+                        <label htmlFor="audience-select" className="block text-xs uppercase tracking-wider font-bold text-slate-700 dark:text-slate-300">
+                          Target Audience
                         </label>
                         <select
                           id="audience-select"
                           value={selectedTargetAudience}
                           onChange={(e) => setSelectedTargetAudience(e.target.value)}
-                          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 cursor-pointer"
+                          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-xs text-slate-800 outline-none focus:border-indigo-500 dark:focus:border-[#D4FF00] dark:border-white/10 dark:bg-[#0A0A0A] dark:text-slate-200 cursor-pointer"
                         >
                           <option value="">Select Target Audience...</option>
                           <option value="News & Infotainment">News & Infotainment</option>
@@ -1350,7 +1009,7 @@ export default function Home() {
                     </div>
 
                     {/* Submit / Reveal Button */}
-                    <div className="pt-4 border-t border-slate-150 dark:border-slate-800">
+                    <div className="pt-4 border-t border-slate-200 dark:border-white/10">
                       <button
                         type="button"
                         disabled={!selectedProductSector || !selectedTargetAudience}
@@ -1358,10 +1017,10 @@ export default function Home() {
                           setCurrentView("products");
                           pushViewState("products", selectedCategory, selectedSubCategory);
                         }}
-                        className={`w-full rounded-2xl px-6 py-4 text-sm font-bold text-white shadow-md transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                        className={`w-full rounded-2xl px-6 py-4 text-xs font-mono font-bold uppercase tracking-wider shadow-md transition-all cursor-pointer flex items-center justify-center gap-2 ${
                           selectedProductSector && selectedTargetAudience
-                            ? "bg-gradient-to-r from-violet-600 to-indigo-650 hover:from-violet-500 hover:to-indigo-500 hover:shadow-lg hover:shadow-violet-600/20"
-                            : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-650 cursor-not-allowed shadow-none"
+                            ? "bg-indigo-600 text-white hover:bg-indigo-500 dark:bg-[#D4FF00] dark:text-black dark:hover:bg-[#c2eb00] hover:shadow-lg hover:shadow-indigo-600/30 dark:hover:shadow-[0_0_20px_rgba(212,255,0,0.4)]"
+                            : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed shadow-none"
                         }`}
                       >
                         <span>🔍</span> Reveal Matching Ad Slots
@@ -1385,9 +1044,9 @@ export default function Home() {
                           pushViewState("subcategories", selectedCategory, null);
                         }
                       }}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 shadow-sm hover:bg-slate-50 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 transition-all cursor-pointer"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4 text-indigo-600 dark:text-[#D4FF00]">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 12h-15m0 0l6.75 6.75M4.5 12l6.75-6.75" />
                       </svg>
                       <span>
@@ -1399,7 +1058,7 @@ export default function Home() {
                   )}
 
                   {showFallbackBanner && (
-                    <div className="rounded-2xl border border-amber-250 bg-amber-50/70 p-4 dark:border-amber-900/50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300 text-sm font-medium flex items-center gap-3 animate-fade-in shadow-sm">
+                    <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300 text-xs font-mono uppercase tracking-wider flex items-center gap-3 animate-fade-in shadow-sm">
                       <span className="text-xl">⚠️</span>
                       <div>
                         <span className="font-bold">No exact matches</span> for this specific combination yet. Showing related alternatives in this sub-category.
@@ -1408,7 +1067,7 @@ export default function Home() {
                   )}
 
                   {filteredAssets.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/10 py-20 text-center px-4">
+                    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-[#121212] py-20 text-center px-4 font-mono">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
@@ -1423,14 +1082,14 @@ export default function Home() {
                           d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
                         />
                       </svg>
-                      <h3 className="mt-4 text-sm font-semibold text-slate-900 dark:text-white">No Advertising Slots Found</h3>
-                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400 max-w-xs">
+                      <h3 className="mt-4 text-base font-serif font-bold text-slate-900 dark:text-white">No Advertising Slots Found</h3>
+                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400 max-w-xs uppercase tracking-wider">
                         We couldn't find any listings matching your search criteria. Try modifying your keywords, location, or selected category.
                       </p>
                       <button
                         type="button"
                         onClick={handleResetFilters}
-                        className="mt-6 rounded-full bg-violet-650 px-5 py-2.5 text-xs font-semibold text-white shadow-md hover:bg-violet-500 transition-colors"
+                        className="mt-6 rounded-xl bg-indigo-600 text-white dark:bg-[#D4FF00] dark:text-black px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider shadow-md hover:bg-indigo-500 dark:hover:bg-[#c2eb00] transition-colors cursor-pointer"
                       >
                         Reset All Filters
                       </button>
@@ -1442,10 +1101,10 @@ export default function Home() {
                         return (
                           <div
                             key={asset.id}
-                            className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:border-slate-350 hover:bg-slate-50/50 dark:border-slate-800 dark:bg-slate-900/40 dark:hover:border-slate-700/80 dark:hover:bg-slate-900/60 hover:shadow-[0_10px_30px_rgba(0,0,0,0.05)] dark:hover:shadow-[0_10px_30px_rgba(0,0,0,0.3)] hover:-translate-y-1"
+                            className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:border-indigo-500/50 hover:shadow-xl dark:border-white/10 dark:bg-[#121212] dark:hover:border-[#D4FF00]/40 hover:-translate-y-1"
                           >
                             <div
-                              className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-950 cursor-pointer"
+                              className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-black cursor-pointer shadow-inner"
                               onClick={() => setActiveDetailAsset(asset)}
                             >
                               <img
@@ -1454,22 +1113,27 @@ export default function Home() {
                                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                                 loading="lazy"
                               />
-                              <span className="absolute top-3 left-3 rounded-full bg-slate-50/90 px-3 py-1 text-xs font-semibold text-violet-750 border border-violet-200/50 backdrop-blur-md dark:bg-slate-950/70 dark:text-violet-300 dark:border-violet-500/20">
+                              <span className="absolute top-3 left-3 rounded-none border border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-slate-800 dark:bg-[#D4FF00]/10 dark:text-[#D4FF00] font-mono text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 backdrop-blur-md">
                                 {asset.subCategory || asset.category}
                               </span>
-                              <span className="absolute bottom-3 left-3 rounded-full bg-emerald-500/90 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-white border border-emerald-400/30 backdrop-blur-sm shadow-sm select-none">
-                                ✓ Verified Spot
-                              </span>
+
+                              {/* Micro Badges */}
+                              <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-1.5 z-10">
+                                <span className="rounded-none border border-emerald-400/40 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest backdrop-blur-sm shadow-xs select-none">
+                                  ✓ Verified Spot
+                                </span>
+                              </div>
+
                               <div
                                 className="absolute top-3 right-3 z-10"
                                 onClick={(e) => e.stopPropagation()}
                               >
-                                <label className="flex items-center space-x-1.5 rounded-full bg-slate-900/60 hover:bg-slate-900/85 px-2.5 py-1 text-[11px] font-bold text-white border border-white/20 backdrop-blur-md cursor-pointer transition-colors shadow-sm select-none">
+                                <label className="flex items-center space-x-1.5 rounded-xl bg-slate-900/70 hover:bg-slate-900 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-white border border-white/20 backdrop-blur-md cursor-pointer transition-colors shadow-sm select-none">
                                   <input
                                     type="checkbox"
                                     checked={selectedCompareAssets.some((item) => item.id === asset.id)}
                                     onChange={() => toggleCompareAsset(asset)}
-                                    className="h-3.5 w-3.5 rounded border-slate-300 text-violet-600 focus:ring-violet-500 accent-violet-600 cursor-pointer"
+                                    className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 accent-indigo-600 cursor-pointer"
                                   />
                                   <span>Compare</span>
                                 </label>
@@ -1477,14 +1141,14 @@ export default function Home() {
                             </div>
                             <div className="flex flex-1 flex-col p-6">
                               <div className="flex-1">
-                                <p className="text-xs font-medium text-violet-650 dark:text-violet-400 flex items-center mb-1.5">
+                                <p className="text-xs font-mono font-bold text-indigo-600 dark:text-[#D4FF00] flex items-center mb-1.5 uppercase tracking-wider">
                                   <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     fill="none"
                                     viewBox="0 0 24 24"
-                                    strokeWidth="2"
+                                    strokeWidth="2.5"
                                     stroke="currentColor"
-                                    className="mr-1 h-3.5 w-3.5"
+                                    className="mr-1 h-3.5 w-3.5 text-indigo-600 dark:text-[#D4FF00]"
                                   >
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
@@ -1492,31 +1156,31 @@ export default function Home() {
                                   {asset.location}
                                 </p>
                                 <h3
-                                  className="text-base font-bold text-slate-800 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors cursor-pointer"
+                                  className="text-xl font-serif text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-[#D4FF00] transition-colors cursor-pointer"
                                   onClick={() => setActiveDetailAsset(asset)}
                                 >
                                   {asset.title}
                                 </h3>
-                                <p className="mt-2 text-xs text-slate-550 dark:text-slate-400">
-                                  Est. Reach: <span className="font-semibold text-slate-700 dark:text-slate-300">{asset.reach}</span>
+                                <p className="mt-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+                                  Est. Reach: <span className="font-bold text-slate-800 dark:text-slate-200">{asset.reach}</span>
                                 </p>
                               </div>
-                              <div className="mt-6 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
+                              <div className="mt-6 flex items-center justify-between border-t border-slate-200 dark:border-white/10 pt-4 font-mono">
                                 <div>
-                                  <p className="text-xs text-slate-450 dark:text-slate-505">Price per slot</p>
-                                  <p className="text-lg font-black text-slate-900 dark:text-white">
+                                  <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Price per slot</p>
+                                  <p className="text-lg font-extrabold text-indigo-600 dark:text-[#D4FF00]">
                                     ₹{asset.price.toLocaleString()}
-                                    <span className="text-xs font-normal text-slate-500 dark:text-slate-400">/day</span>
+                                    <span className="text-xs font-normal text-slate-400 font-sans">/day</span>
                                   </p>
                                 </div>
                                 <button
                                   type="button"
                                   disabled={inBag}
                                   onClick={() => !inBag && addToBag(asset)}
-                                  className={`rounded-xl px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-300 ${
+                                  className={`rounded-xl px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 ${
                                     inBag
                                       ? "bg-emerald-50 text-emerald-600 border border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/40 cursor-not-allowed"
-                                      : "bg-white text-slate-700 border border-slate-200 hover:border-violet-500/50 hover:bg-violet-600 hover:text-white dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:border-violet-500/50 dark:hover:bg-violet-600 dark:hover:text-white"
+                                      : "bg-indigo-600 text-white dark:bg-[#D4FF00] dark:text-black hover:bg-indigo-500 dark:hover:bg-[#c2eb00] hover:shadow-lg dark:hover:shadow-[0_0_20px_rgba(212,255,0,0.4)] cursor-pointer"
                                   }`}
                                 >
                                   {inBag ? "Added" : "Add to Bag"}
@@ -1625,7 +1289,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white dark:border-slate-900 dark:bg-slate-950 py-8 text-center text-xs text-slate-400 dark:text-slate-500 transition-colors duration-200 no-print">
+      <footer className="border-t border-slate-200 bg-white dark:border-white/10 dark:bg-[#080808] py-8 text-center text-xs text-slate-500 dark:text-slate-400 transition-colors duration-200 no-print">
         <p>&copy; {new Date().getFullYear()} OTZ Marketplace Inc. All rights reserved.</p>
       </footer>
     </div>

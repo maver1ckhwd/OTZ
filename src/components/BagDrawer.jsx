@@ -49,18 +49,18 @@ export default function BagDrawer() {
 
         {/* Sliding Sidebar Panel */}
         <div className="absolute inset-y-0 right-0 pl-10 max-w-full flex no-print">
-          <div className="w-screen max-w-md bg-white border-l border-slate-200 shadow-2xl flex flex-col dark:bg-slate-900 dark:border-slate-800 transition-colors duration-200">
+          <div className="w-screen max-w-md bg-white border-l border-slate-200 shadow-2xl flex flex-col dark:bg-[#0A0A0A] dark:border-white/10 transition-colors duration-200">
             
             {/* Header */}
-            <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center">
+            <div className="px-6 py-5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
+              <h2 className="text-xl font-serif text-slate-900 dark:text-white flex items-center">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
-                  strokeWidth="2"
+                  strokeWidth="2.5"
                   stroke="currentColor"
-                  className="mr-2 h-5 w-5 text-violet-600 dark:text-violet-400"
+                  className="mr-2 h-5 w-5 text-indigo-600 dark:text-[#D4FF00]"
                 >
                   <path
                     strokeLinecap="round"
@@ -72,7 +72,7 @@ export default function BagDrawer() {
               </h2>
               <button
                 onClick={isCheckedOut ? handleCloseSuccess : () => setIsBagOpen(false)}
-                className="text-slate-500 hover:text-slate-900 transition-colors p-1.5 rounded-lg hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800"
+                className="text-slate-500 hover:text-slate-900 transition-colors p-1.5 rounded-lg hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-900"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -112,14 +112,14 @@ export default function BagDrawer() {
                       />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Quote Requested!</h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 max-w-sm mb-8">
-                    Your campaign plan has been submitted! Our team will verify asset availability and email you a verified quote.
+                  <h3 className="text-2xl font-serif text-slate-900 dark:text-white mb-2">Quote Requested!</h3>
+                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400 max-w-sm mb-8">
+                    Your campaign plan has been submitted! Our team will verify asset availability & email you a verified quote.
                   </p>
                   <button
                     type="button"
                     onClick={handleCloseSuccess}
-                    className="w-full rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-lg hover:bg-violet-500 transition-all duration-300"
+                    className="w-full rounded-xl bg-indigo-600 text-white dark:bg-[#D4FF00] dark:text-black font-mono text-xs font-bold uppercase tracking-wider px-4 py-3.5 shadow-lg hover:bg-indigo-500 dark:hover:bg-[#c2eb00] transition-all duration-300"
                   >
                     Return to Marketplace
                   </button>
@@ -127,14 +127,14 @@ export default function BagDrawer() {
               ) : bag.length === 0 ? (
                 /* Empty Cart State */
                 <div className="flex-1 flex flex-col items-center justify-center text-center py-12 px-4 animate-fade-in">
-                  <div className="h-20 w-20 rounded-full bg-slate-50 dark:bg-slate-950 flex items-center justify-center text-slate-400 dark:text-slate-500 border border-slate-100 dark:border-slate-800 mb-6 shadow-sm">
+                  <div className="h-20 w-20 rounded-full bg-slate-50 dark:bg-[#121212] flex items-center justify-center text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-white/10 mb-6 shadow-sm">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
                       strokeWidth="1.5"
                       stroke="currentColor"
-                      className="h-10 w-10 text-violet-650 dark:text-violet-400"
+                      className="h-10 w-10 text-indigo-600 dark:text-[#D4FF00]"
                     >
                       <path
                         strokeLinecap="round"
@@ -143,10 +143,10 @@ export default function BagDrawer() {
                       />
                     </svg>
                   </div>
-                  <h4 className="text-base font-extrabold text-slate-900 dark:text-white mb-2">
+                  <h4 className="text-xl font-serif text-slate-900 dark:text-white mb-2">
                     Your Campaign Plan is Empty
                   </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mt-2 leading-relaxed">
+                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400 max-w-xs mt-2 uppercase tracking-wider leading-relaxed">
                     Browse our catalog and add billboards, digital ads, or radio slots to start planning your campaign.
                   </p>
                 </div>
@@ -156,20 +156,20 @@ export default function BagDrawer() {
                   {bag.map((item) => (
                     <div
                       key={item.id}
-                      className="flex gap-4 p-3 rounded-xl border border-slate-150 bg-slate-50/50 relative group dark:border-slate-800 dark:bg-slate-950/40 transition-colors duration-200"
+                      className="flex gap-4 p-3 rounded-xl border border-slate-200 bg-slate-50/50 relative group dark:border-white/10 dark:bg-[#121212] transition-colors duration-200"
                     >
                       {/* Item Thumbnail */}
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="h-16 w-20 rounded-lg object-cover bg-slate-100 border border-slate-200 dark:bg-slate-900 dark:border-slate-800"
+                        className="h-16 w-20 rounded-lg object-cover bg-slate-100 border border-slate-200 dark:bg-black dark:border-slate-800"
                       />
 
                       {/* Item Details */}
                       <div className="flex-1 flex flex-col justify-between min-w-0">
                         <div>
                           <div className="flex justify-between items-start">
-                            <h4 className="text-sm font-bold text-slate-800 dark:text-white truncate pr-6">
+                            <h4 className="text-base font-serif font-normal text-slate-900 dark:text-white truncate pr-6">
                               {item.title}
                             </h4>
                             {/* Remove button */}
@@ -194,20 +194,20 @@ export default function BagDrawer() {
                               </svg>
                             </button>
                           </div>
-                          <p className="text-xs text-slate-550">{item.category}</p>
+                          <p className="text-xs font-mono text-slate-500 uppercase tracking-wider">{item.category}</p>
                         </div>
 
                         {/* Controls and pricing */}
                         <div className="flex items-center justify-between mt-2">
                           {/* Duration Selector */}
-                          <div className="flex items-center space-x-1.5">
-                            <label className="text-slate-400 dark:text-slate-500 text-[10px] font-medium uppercase tracking-wider">
+                          <div className="flex items-center space-x-1.5 font-mono">
+                            <label className="text-slate-400 dark:text-slate-500 text-[10px] uppercase tracking-wider">
                               Duration:
                             </label>
                             <select
                               value={item.duration || 1}
                               onChange={(e) => updateDuration(item.id, e.target.value)}
-                              className="bg-white border border-slate-200 rounded px-1.5 py-0.5 text-xs text-slate-700 outline-none focus:border-violet-500 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200"
+                              className="bg-white border border-slate-200 rounded px-1.5 py-0.5 text-xs text-slate-700 outline-none focus:border-indigo-500 dark:focus:border-[#D4FF00] dark:bg-[#0A0A0A] dark:border-white/10 dark:text-slate-200"
                             >
                               {[...Array(12)].map((_, i) => (
                                 <option key={i + 1} value={i + 1}>
@@ -218,8 +218,8 @@ export default function BagDrawer() {
                           </div>
 
                           {/* Calculations */}
-                          <div className="text-right">
-                            <span className="text-xs font-semibold text-slate-755 dark:text-slate-400">
+                          <div className="text-right font-mono">
+                            <span className="text-xs font-extrabold text-indigo-600 dark:text-[#D4FF00]">
                               ₹{(item.price * (item.duration || 1)).toLocaleString()}
                             </span>
                           </div>
@@ -232,17 +232,17 @@ export default function BagDrawer() {
 
               {/* Bottom Plan Summary & Checkout (Only shown if not checked out and items > 0) */}
               {!isCheckedOut && bag.length > 0 && (
-                <div className="border-t border-slate-200 dark:border-slate-800 pt-5 mt-6 space-y-4">
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="text-slate-650 dark:text-slate-400 font-medium">Items in Plan</span>
+                <div className="border-t border-slate-200 dark:border-white/10 pt-5 mt-6 space-y-4">
+                  <div className="flex justify-between items-center text-xs font-mono uppercase tracking-wider">
+                    <span className="text-slate-600 dark:text-slate-400 font-medium">Items in Plan</span>
                     <span className="text-slate-900 dark:text-white font-bold">{bag.length}</span>
                   </div>
-                  <div className="flex justify-between items-end border-t border-slate-150 dark:border-slate-800/60 pt-3">
+                  <div className="flex justify-between items-end border-t border-slate-200 dark:border-white/10 pt-3">
                     <div>
-                      <span className="text-xs text-slate-500 block">Total Est. Budget</span>
+                      <span className="text-xs font-mono uppercase tracking-wider text-slate-400 block">Total Est. Budget</span>
                       <span className="text-slate-500 dark:text-slate-400 text-xs">Based on selected durations</span>
                     </div>
-                    <span className="text-2xl font-black text-violet-650 dark:text-violet-400">
+                    <span className="text-2xl font-mono font-extrabold text-indigo-600 dark:text-[#D4FF00]">
                       ₹{totalBudget.toLocaleString()}
                     </span>
                   </div>
@@ -252,7 +252,7 @@ export default function BagDrawer() {
                     <button
                       type="button"
                       onClick={handlePrint}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 transition-all duration-300 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-750 dark:hover:text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 shadow-sm hover:bg-slate-50 transition-all duration-300 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                     >
                       Download Estimate Summary
                     </button>
@@ -260,7 +260,7 @@ export default function BagDrawer() {
                     <button
                       type="button"
                       onClick={handleCheckout}
-                      className="w-full rounded-xl bg-violet-600 px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-650/10 hover:bg-violet-500 hover:shadow-violet-600/30 transition-all duration-300 focus:outline-none"
+                      className="w-full rounded-xl bg-indigo-600 text-white dark:bg-[#D4FF00] dark:text-black px-4 py-3.5 text-xs font-mono font-bold uppercase tracking-wider shadow-lg hover:bg-indigo-500 dark:hover:bg-[#c2eb00] hover:shadow-indigo-600/30 dark:hover:shadow-[0_0_20px_rgba(212,255,0,0.4)] transition-all duration-300"
                     >
                       Generate Plan / Request Quote
                     </button>

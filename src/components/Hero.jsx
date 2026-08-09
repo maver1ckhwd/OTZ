@@ -10,102 +10,58 @@ export default function Hero({
 }) {
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    // Live filtering happens instantly, but submission is handled gracefully
   };
 
   return (
-    <section className="relative overflow-hidden pt-20 pb-12 sm:pt-24 sm:pb-16">
-      {/* Background glow effects */}
-      <div className="absolute top-1/4 left-1/2 -z-10 h-[400px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600/[0.06] dark:bg-violet-600/10 blur-[120px]"></div>
-      <div className="absolute top-1/3 left-1/3 -z-10 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-500/[0.06] dark:bg-indigo-500/10 blur-[100px]"></div>
+    <section className="relative overflow-hidden bg-white dark:bg-[#080808] transition-colors duration-300 py-16">
+      {/* Background radial obsidian glow effects */}
+      <div className="absolute top-1/4 left-1/2 -z-10 h-[450px] w-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-500/[0.05] dark:bg-[#D4FF00]/[0.04] blur-[140px]"></div>
 
-      <div className="mx-auto max-w-4xl px-6 text-center">
-        {/* Typography Container */}
-        <div className="mx-auto mb-10 flex flex-col items-center justify-center text-center animate-fade-in">
-          {/* Line 1 (The Brand) */}
-          <h1 className="text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-7xl">
-            <span className="bg-gradient-to-r from-violet-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(139,92,246,0.1)] dark:from-violet-400 dark:via-indigo-400 dark:to-purple-400 dark:drop-shadow-[0_2px_10px_rgba(139,92,246,0.15)]">
-              OTZ
-            </span>
-          </h1>
-          {/* Line 2 (The Tagline) */}
-          <p className="mt-5 text-2xl font-bold tracking-tight leading-tight text-slate-800 dark:text-slate-100 sm:text-3xl max-w-3xl">
-            The New Age Marketing Enablement Engine
-          </p>
+      <div className="flex flex-col items-center justify-center text-center px-4 py-12 bg-white dark:bg-[#080808] transition-colors duration-300">
+        {/* LOGO */}
+        <div className="mb-6 flex items-center justify-center">
+          <span className="text-7xl md:text-9xl tracking-tight text-slate-900 dark:text-white font-sans font-bold select-none">
+            OT<span className="font-serif italic font-bold text-indigo-600 dark:text-[#D4FF00]">Z</span>
+          </span>
         </div>
 
-        {/* Search Console */}
-        <form
-          onSubmit={handleSearchSubmit}
-          className="mx-auto mt-10 max-w-2xl rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-[0_15px_40px_rgba(0,0,0,0.06)] backdrop-blur-md sm:rounded-full dark:border-slate-800 dark:bg-slate-900/60 dark:shadow-2xl"
-        >
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            {/* Search Input */}
-            <div className="flex flex-1 items-center px-3 py-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="2.5"
-                stroke="currentColor"
-                className="h-5 w-5 text-slate-400 dark:text-slate-500"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
-                />
-              </svg>
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search media (e.g. Bandra Sea Link, Rajiv Chowk, Metro)"
-                className="ml-2.5 w-full bg-transparent text-sm text-slate-800 placeholder-slate-400 outline-none dark:text-slate-100 dark:placeholder-slate-550"
-              />
-            </div>
+        {/* MAIN HEADLINE USING INSTRUMENT SERIF */}
+        <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl text-slate-900 dark:text-white font-normal leading-[1.05] tracking-tight mb-6">
+          The New Age <span className="font-serif italic text-indigo-600 dark:text-[#D4FF00]">Marketing Enablement</span>
+          <br />
+          Engine.
+        </h1>
 
-            {/* Separator Line (Desktop only) */}
-            <div className="hidden h-8 w-px bg-slate-200 sm:block dark:bg-slate-800"></div>
+        {/* SUB-HEADLINE USING SPACE MONO */}
+        <p className="font-mono text-xs md:text-sm tracking-[0.2em] text-slate-500 dark:text-slate-400 max-w-2xl mx-auto uppercase mb-10 leading-relaxed">
+          PRECISION MEDIA BUYING, INTELLIGENT CAMPAIGN PLANNING, & VERIFIED EXECUTION.
+        </p>
 
-            {/* Location Input */}
-            <div className="flex flex-1 items-center px-3 py-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="2"
-                stroke="currentColor"
-                className="h-5 w-5 text-slate-400 dark:text-slate-500"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
-                />
-              </svg>
-              <input
-                type="text"
-                value={locationQuery}
-                onChange={(e) => setLocationQuery(e.target.value)}
-                placeholder="Enter Location (e.g. Mumbai, Delhi, Bengaluru)"
-                className="ml-2.5 w-full bg-transparent text-sm text-slate-800 placeholder-slate-400 outline-none dark:text-slate-100 dark:placeholder-slate-550"
-              />
-            </div>
-
-            {/* Search Action Button */}
-            <button
-              type="submit"
-              className="flex items-center justify-center rounded-xl bg-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:bg-violet-500 hover:shadow-violet-600/30 sm:rounded-full"
-            >
-              Search
-            </button>
+        {/* SEARCH PILL CONTAINER */}
+        <form onSubmit={handleSearchSubmit} className="w-full max-w-2xl bg-slate-100 dark:bg-[#121212] border border-slate-200 dark:border-white/10 rounded-2xl sm:rounded-full p-2 flex flex-col sm:flex-row items-center gap-2 shadow-2xl transition-all">
+          <div className="flex-1 flex items-center gap-2 px-4 sm:border-r border-slate-200 dark:border-white/10 text-sm text-slate-400 w-full py-1.5 sm:py-0">
+            <span className="text-indigo-600 dark:text-[#D4FF00]">🔍</span>
+            <input 
+              type="text" 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search media (e.g. Bandra Sea Link)" 
+              className="bg-transparent text-slate-900 dark:text-white w-full focus:outline-none text-xs md:text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 font-sans"
+            />
           </div>
+          <div className="flex-1 flex items-center gap-2 px-4 text-sm text-slate-400 w-full py-1.5 sm:py-0">
+            <span className="text-indigo-600 dark:text-[#D4FF00]">📍</span>
+            <input 
+              type="text" 
+              value={locationQuery}
+              onChange={(e) => setLocationQuery(e.target.value)}
+              placeholder="Enter Location (e.g. Mumbai, Delhi)" 
+              className="bg-transparent text-slate-900 dark:text-white w-full focus:outline-none text-xs md:text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 font-sans"
+            />
+          </div>
+          <button type="submit" className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 dark:bg-[#D4FF00] dark:hover:bg-[#c6ff00] text-white dark:text-black font-mono font-bold text-xs uppercase px-6 py-2.5 rounded-xl sm:rounded-full transition-all cursor-pointer">
+            SEARCH
+          </button>
         </form>
       </div>
     </section>
