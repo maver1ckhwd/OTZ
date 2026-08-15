@@ -1,34 +1,69 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fafafa;
-  --foreground: #0a0a0a;
-  --font-serif-display: "Instrument Serif", var(--font-instrument-serif), Georgia, serif;
-  --font-mono-tech: "Space Mono", var(--font-jetbrains-mono), monospace;
-  --font-sans-body: "Space Grotesk", system-ui, sans-serif;
-  --accent-lime: #D4FF00;
+  --background: #F8FAFC;
+  --foreground: #101828;
+  --font-mono-tech: "JetBrains Mono", monospace;
+  --font-sans-body: "Inter", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --color-midnight: #101828;
+  --color-amp: #B8F500;
+  --color-amp-hover: #A6DC00;
+  --color-amp-active: #95C600;
+  --color-amp-disabled: #E5FCC2;
+  --color-cobalt: #2563EB;
+  --color-signal: #2563EB;
+  --color-beacon: #B8F500;
+  --color-gridwhite: #F8FAFC;
+  --color-cardwhite: #FFFFFF;
+  --color-inkslate: #101828;
+  --color-inkslate-secondary: #667085;
+  --color-inkslate-tertiary: #8A94A1;
+  --color-border: #E4E7EC;
+  --color-border-strong: #D0D5DD;
+  --color-border-focus: #B8F500;
+  --color-alert: #D64545;
+  --color-alertred: #D64545;
 }
 
-.dark, html.dark, body.dark, main.dark, #__next, [data-theme='dark'] {
-  background-color: #080808 !important;
-  background: #080808 !important;
-  color: #ffffff;
+.dark, html.dark, body.dark, main.dark, #__next, [data-theme='dark'], .lit-zone {
+  background-color: #101828 !important;
+  background: #101828 !important;
+  color: #FFFFFF !important;
 }
 
 .dark {
-  --background: #080808;
-  --foreground: #ffffff;
+  --background: #101828;
+  --foreground: #FFFFFF;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Space Grotesk", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "Space Mono", monospace;
+  --color-midnight: #101828;
+  --color-amp: #B8F500;
+  --color-amp-hover: #A6DC00;
+  --color-amp-active: #95C600;
+  --color-amp-disabled: #E5FCC2;
+  --color-cobalt: #2563EB;
+  --color-signal: #2563EB;
+  --color-beacon: #B8F500;
+  --color-gridwhite: #F8FAFC;
+  --color-cardwhite: #FFFFFF;
+  --color-inkslate: #101828;
+  --color-inkslate-secondary: #667085;
+  --color-inkslate-tertiary: #8A94A1;
+  --color-border: #E4E7EC;
+  --color-border-strong: #D0D5DD;
+  --color-border-focus: #B8F500;
+  --color-alert: #D64545;
+  --color-alertred: #D64545;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
 html, body {
@@ -36,28 +71,90 @@ html, body {
 }
 
 html.dark, html.dark body {
-  background-color: #080808 !important;
-  color: #ffffff;
+  background-color: #101828 !important;
+  color: #FFFFFF;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), Inter, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-h1, h2, h3, h4, .font-serif, .font-display {
-  font-family: var(--font-serif-display);
+/* Ensure focus rings default to Electric Lime */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #101828, 0 0 0 4px #B8F500;
+}
+
+.font-hero-display {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 700;
+}
+@media (min-width: 768px) {
+  .font-hero-display {
+    font-size: 40px;
+    line-height: 44px;
+  }
+}
+
+h1, .text-h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2, .text-h2 {
+  font-family: var(--font-display);
+  font-size: 23px;
+  line-height: 30px;
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 
-.font-mono, .font-mono-tech {
-  font-family: var(--font-mono-tech);
+h3, .text-h3 {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 600;
 }
 
-.glow-lime {
-  box-shadow: 0 0 25px rgba(212, 255, 0, 0.35);
+.text-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.text-small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.text-caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* Global Tabular Numbers for Price Outputs, Metrics & Rate Cards */
+.tabular-nums, .font-mono, [data-tabular="true"] {
+  font-variant-numeric: tabular-nums;
+  -moz-font-feature-settings: "tnum";
+  -webkit-font-feature-settings: "tnum";
+  font-feature-settings: "tnum";
+}
+
+.glow-amp {
+  box-shadow: 0 0 25px rgba(184, 245, 0, 0.35);
 }
 
 @media print {
@@ -138,4 +235,17 @@ h1, h2, h3, h4, .font-serif, .font-display {
   animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Motion Curves & Reduced Motion Accessibility */
+.motion-selection,
+.transition-motion {
+  transition: all 220ms ease-out;
+}
 
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

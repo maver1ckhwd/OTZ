@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { BagProvider } from "@/context/BagContext";
 import { ThemeProvider } from "@/context/ThemeContext";
@@ -7,21 +7,9 @@ import AuthModal from "@/components/AuthModal";
 import CampaignsModal from "@/components/CampaignsModal";
 import LeadPopup from "@/components/LeadPopup";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta-sans",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  weight: ["400"],
-  subsets: ["latin"],
-  style: ["normal", "italic"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -38,7 +26,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -58,7 +46,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#FAFAFA] text-slate-900 dark:bg-[#080808] dark:text-white transition-colors duration-200 font-sans">
+      <body className="min-h-full flex flex-col bg-gridwhite text-inkslate dark:bg-midnight dark:text-gridwhite transition-colors duration-200 font-sans">
         <ThemeProvider>
           <AuthProvider>
             <BagProvider>

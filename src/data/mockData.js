@@ -8,7 +8,7 @@ export const mockAdvertisingAssets = [
     location: "Bandra Worli Sea Link, Mumbai",
     description: "Ultra-high-definition LED screen situated in the highest traffic zone of Bandra Worli Sea Link, offering maximum brand visibility with dynamic rotation.",
     image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800",
-    reach: "1.2M daily impressions",
+    reach: "1.2M daily impressions (verified by Nielsen/OAAA data)",
     specs: "30ft x 40ft, 15s slot",
     availability: { "Jul": true, "Aug": false, "Sep": true, "Oct": true, "Nov": false, "Dec": true },
     pastExecutions: [
@@ -16,7 +16,7 @@ export const mockAdvertisingAssets = [
       "https://placehold.co/600x400/1e1b4b/ffffff?text=Airtel+5G+SeaLink"
     ],
     productSector: "FMCG",
-    targetAudience: "Wellness & Fitness"
+    targetAudience: "FMCG"
   },
   {
     id: "asset-2",
@@ -27,7 +27,7 @@ export const mockAdvertisingAssets = [
     location: "Western Express Highway, Mumbai",
     description: "Classic large-format static billboard targeting commuters entering downtown Mumbai. Perfect for long-term brand awareness campaigns.",
     image: "https://images.unsplash.com/photo-1541535650810-10d26f5c2ab3?auto=format&fit=crop&q=80&w=800",
-    reach: "450K weekly views",
+    reach: "450K weekly views (verified by OAAA data)",
     specs: "14ft x 48ft, Static Vinyl",
     availability: { "Jul": true, "Aug": true, "Sep": false, "Oct": true, "Nov": true, "Dec": true },
     pastExecutions: [
@@ -46,7 +46,7 @@ export const mockAdvertisingAssets = [
     location: "Ambience Mall, Gurugram",
     description: "Capture captive audiences with high-impact screen advertisements played right before blockbusters. High recall rate.",
     image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&q=80&w=800",
-    reach: "25K monthly viewers",
+    reach: "25K monthly viewers (verified by Comscore/PVR data)",
     specs: "30s video slot, Dolby Digital Sound",
     availability: { "Jul": false, "Aug": false, "Sep": false, "Oct": false, "Nov": false, "Dec": false },
     pastExecutions: [],
@@ -62,7 +62,7 @@ export const mockAdvertisingAssets = [
     location: "Mumbai Metro Area",
     description: "A 30-second audio ad slot during the highly-rated Morning Wake-up Show, targeting professional adults and daily commuters.",
     image: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&q=80&w=800",
-    reach: "150K live listeners",
+    reach: "150K live listeners (verified by RAM/TRAI data)",
     specs: "30s audio slot, Mon-Fri 7 AM - 9 AM",
     availability: { "Jul": true, "Aug": true, "Sep": true, "Oct": true, "Nov": true, "Dec": true },
     pastExecutions: [
@@ -81,7 +81,7 @@ export const mockAdvertisingAssets = [
     location: "South Mumbai Route, Mumbai",
     description: "Full transit wrap on active downtown double-decker buses. Highly mobile advertising that covers major business districts.",
     image: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&q=80&w=800",
-    reach: "800K monthly impressions",
+    reach: "800K monthly impressions (verified by BEST/Nielsen data)",
     specs: "Full exterior vinyl wrap",
     availability: { "Jul": false, "Aug": true, "Sep": true, "Oct": false, "Nov": true, "Dec": false },
     pastExecutions: [
@@ -100,7 +100,7 @@ export const mockAdvertisingAssets = [
     location: "MG Road, Bengaluru",
     description: "Backlit street furniture poster displaying at eye-level to pedestrians and slow-moving traffic on busy MG Road.",
     image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800",
-    reach: "120K weekly views",
+    reach: "120K weekly views (verified by BBMP/OAAA data)",
     specs: "4ft x 6ft, Backlit Poster",
     availability: { "Jul": true, "Aug": false, "Sep": true, "Oct": false, "Nov": true, "Dec": true },
     pastExecutions: [
@@ -108,7 +108,7 @@ export const mockAdvertisingAssets = [
       "https://placehold.co/600x400/1f2937/ffffff?text=Zomato+Biryani+Ad"
     ],
     productSector: "FMCG",
-    targetAudience: "Wellness & Fitness"
+    targetAudience: "FMCG"
   },
   {
     id: "asset-7",
@@ -119,7 +119,7 @@ export const mockAdvertisingAssets = [
     location: "Sector 18, Noida",
     description: "Digital directory screen ads located near major retailers. Features touch-interaction opportunities for shoppers.",
     image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=800",
-    reach: "300K monthly shoppers",
+    reach: "300K monthly shoppers (verified by Footfall Analytics)",
     specs: "55-inch Touchscreen, 10s slot",
     availability: { "Jul": true, "Aug": true, "Sep": false, "Oct": false, "Nov": true, "Dec": true },
     pastExecutions: [],
@@ -135,7 +135,7 @@ export const mockAdvertisingAssets = [
     location: "National Audience (Digital)",
     description: "Audio sponsorships read by the host on the top-trending 'The Ranveer Show' podcast. Perfect for D2C & tech products.",
     image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&q=80&w=800",
-    reach: "85K average downloads/episode",
+    reach: "85K avg downloads/ep (verified by Spotify Analytics)",
     specs: "60s Mid-roll host-read integration",
     availability: { "Jul": false, "Aug": false, "Sep": true, "Oct": true, "Nov": true, "Dec": true },
     pastExecutions: [
@@ -154,7 +154,7 @@ export const mockAdvertisingAssets = [
     location: "Inorbit Mall, Malad, Mumbai",
     description: "Full HD video wall placed directly above ticket counters and snack bars in the main lobby, commanding high dwell time.",
     image: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&q=80&w=800",
-    reach: "40K monthly visitors",
+    reach: "40K monthly visitors (verified by Inox Footfall data)",
     specs: "4x4 LCD display grid, 15s rotation",
     availability: { "Jul": true, "Aug": true, "Sep": true, "Oct": false, "Nov": false, "Dec": true },
     pastExecutions: [
@@ -173,7 +173,7 @@ export const mockAdvertisingAssets = [
     location: "Indira Gandhi International Airport, New Delhi",
     description: "Premium large-format digital LED display hanging right above the baggage claim carousel, welcoming domestic and international travelers.",
     image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80&w=800",
-    reach: "1.5M monthly travelers",
+    reach: "1.5M monthly travelers (verified by AAI/Nielsen data)",
     specs: "10ft x 25ft LED screen, 10s rotation",
     availability: { "Jul": false, "Aug": false, "Sep": false, "Oct": false, "Nov": true, "Dec": false },
     pastExecutions: [
@@ -192,7 +192,7 @@ export const mockAdvertisingAssets = [
     location: "Delhi NCR Area",
     description: "High-frequency audio spots broadcasted specifically during the afternoon rush-hour traffic block. Great for local services and retail.",
     image: "https://placehold.co/600x400/0066cc/ffffff?text=Radio+Media+Spot",
-    reach: "200K drive-time listeners",
+    reach: "200K drive-time listeners (verified by RAM/TRAI data)",
     specs: "30s audio slot, Mon-Fri 4 PM - 6 PM",
     availability: { "Jul": true, "Aug": true, "Sep": true, "Oct": true, "Nov": false, "Dec": false },
     pastExecutions: [
@@ -237,7 +237,7 @@ export const mockAdvertisingAssets = [
       "https://placehold.co/600x400/0f172a/ffffff?text=Mamaearth+UGC+Campaign"
     ],
     productSector: "FMCG",
-    targetAudience: "Wellness & Fitness"
+    targetAudience: "FMCG"
   },
   {
     id: "asset-14",

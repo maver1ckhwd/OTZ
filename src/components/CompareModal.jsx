@@ -17,12 +17,12 @@ export default function CompareModal({ selectedAssets, isOpen, onClose }) {
       ></div>
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-4xl bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-2xl flex flex-col animate-scale-up max-h-[90vh] dark:bg-[#0A0A0A] dark:border-white/10 transition-colors duration-200">
+      <div className="relative w-full max-w-4xl bg-white border border-slate-200 rounded-[14px] overflow-hidden shadow-modal flex flex-col animate-scale-up max-h-[90vh] dark:bg-midnight dark:border-white/10 transition-colors duration-200">
         
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 p-2 rounded-xl hover:bg-slate-100 backdrop-blur-md transition-colors z-20 border border-slate-200 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-900 dark:border-white/10"
+          className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 p-2 rounded-xl hover:bg-slate-100 backdrop-blur-md transition-colors z-20 border border-slate-200 dark:text-slate-400 dark:hover:text-white dark:hover:bg-midnight/80 dark:border-white/10"
           title="Close Modal"
         >
           <svg
@@ -42,8 +42,8 @@ export default function CompareModal({ selectedAssets, isOpen, onClose }) {
         </button>
 
         {/* Modal Header */}
-        <div className="px-6 py-5 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-black flex-shrink-0">
-          <h2 className="text-2xl font-serif text-slate-900 dark:text-white flex items-center">
+        <div className="px-6 py-5 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-midnight flex-shrink-0">
+          <h2 className="text-2xl font-sans font-bold text-inkslate dark:text-white flex items-center">
             <span className="mr-2">⚖️</span> Media Space Comparison
           </h2>
           <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">
@@ -62,15 +62,15 @@ export default function CompareModal({ selectedAssets, isOpen, onClose }) {
                 {selectedAssets.map((asset) => (
                   <th
                     key={asset.id}
-                    className="py-3 px-4 text-slate-900 dark:text-white"
+                    className="py-3 px-4 text-inkslate dark:text-white"
                   >
                     <div className="flex flex-col space-y-2">
                       <img
                         src={asset.image}
                         alt={asset.title}
-                        className="h-24 w-full rounded-xl object-cover border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#121212]"
+                        className="h-24 w-full rounded-xl object-cover border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-midnight/80"
                       />
-                      <span className="text-base font-serif font-normal line-clamp-2 text-left">{asset.title}</span>
+                      <span className="text-base font-sans font-medium line-clamp-2 text-left">{asset.title}</span>
                     </div>
                   </th>
                 ))}
@@ -84,7 +84,7 @@ export default function CompareModal({ selectedAssets, isOpen, onClose }) {
                 </td>
                 {selectedAssets.map((asset) => (
                   <td key={asset.id} className="py-4 px-4 font-mono text-xs text-slate-700 dark:text-slate-350">
-                    <span className="inline-block rounded-none border border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-slate-800 dark:bg-[#D4FF00]/10 dark:text-[#D4FF00] px-2.5 py-1 text-xs font-bold uppercase tracking-wider">
+                    <span className="inline-block rounded-none border border-amp/30 bg-amp/10 text-amp dark:border-amp/30 dark:bg-amp/10 dark:text-amp px-2.5 py-1 text-xs font-bold uppercase tracking-wider">
                       {asset.category}
                     </span>
                   </td>
@@ -97,7 +97,7 @@ export default function CompareModal({ selectedAssets, isOpen, onClose }) {
                   Base Price
                 </td>
                 {selectedAssets.map((asset) => (
-                  <td key={asset.id} className="py-4 px-4 font-mono font-extrabold text-indigo-600 dark:text-[#D4FF00] text-lg">
+                  <td key={asset.id} className="py-4 px-4 font-mono font-extrabold text-amp dark:text-amp text-lg">
                     ₹{asset.price.toLocaleString()}
                     <span className="text-xs font-normal text-slate-400 font-sans">/day</span>
                   </td>
@@ -140,11 +140,11 @@ export default function CompareModal({ selectedAssets, isOpen, onClose }) {
                   return (
                     <td key={asset.id} className="py-4 px-4 font-mono text-xs">
                       {isCompletelyBooked ? (
-                        <span className="font-bold text-red-600 dark:text-red-400">
+                        <span className="font-bold text-alertred dark:text-alertred">
                           Unavailable (Fully Booked)
                         </span>
                       ) : (
-                        <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                        <span className="font-bold text-signal dark:text-signal">
                           {availableCount}/6 Months Available
                         </span>
                       )}
@@ -175,10 +175,10 @@ export default function CompareModal({ selectedAssets, isOpen, onClose }) {
                         }}
                         className={`w-full rounded-xl py-2 px-3 text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 text-center cursor-pointer ${
                           isCompletelyBooked
-                            ? "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed dark:bg-slate-900 dark:text-slate-500 dark:border-slate-800"
+                            ? "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed dark:bg-midnight/80 dark:text-slate-500 dark:border-slate-800"
                             : inBag
-                            ? "bg-emerald-50 text-emerald-600 border border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/40 cursor-not-allowed"
-                            : "bg-indigo-600 text-white dark:bg-[#D4FF00] dark:text-black hover:bg-indigo-500 dark:hover:bg-[#c2eb00] hover:shadow-lg dark:hover:shadow-[0_0_20px_rgba(212,255,0,0.4)]"
+                            ? "bg-signal/10 text-signal border border-signal/30 dark:bg-signal/10 dark:text-signal dark:border-signal/30 cursor-not-allowed"
+                            : "bg-amp text-midnight font-bold hover:bg-[#A6DC00] hover:shadow-lg"
                         }`}
                       >
                         {isCompletelyBooked

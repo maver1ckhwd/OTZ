@@ -50,11 +50,11 @@ export default function MediaDetailModal({ asset, onClose }) {
       ></div>
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-2xl flex flex-col animate-scale-up max-h-[90vh] dark:bg-[#0A0A0A] dark:border-white/10 transition-colors duration-200">
+      <div className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-[14px] overflow-hidden shadow-modal flex flex-col animate-scale-up max-h-[90vh] dark:bg-midnight dark:border-white/10 transition-colors duration-200">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 p-2 rounded-xl hover:bg-slate-100 backdrop-blur-md transition-colors z-20 border border-slate-200 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-900 dark:border-white/10"
+          className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 p-2 rounded-xl hover:bg-slate-100 backdrop-blur-md transition-colors z-20 border border-slate-200 dark:text-slate-400 dark:hover:text-white dark:hover:bg-midnight/80 dark:border-white/10"
           title="Close Modal"
         >
           <svg
@@ -74,23 +74,23 @@ export default function MediaDetailModal({ asset, onClose }) {
         </button>
 
         {/* Visual Header Banner */}
-        <div className="relative w-full h-56 sm:h-72 bg-slate-100 dark:bg-black overflow-hidden flex-shrink-0">
+        <div className="relative w-full h-56 sm:h-72 bg-slate-100 dark:bg-midnight overflow-hidden flex-shrink-0">
           <img
             src={asset.image}
             alt={asset.title}
             className="w-full h-full object-cover"
           />
           {/* Subtle gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/40 to-transparent dark:from-[#0A0A0A] dark:via-[#0A0A0A]/40"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/40 to-transparent dark:from-midnight dark:via-midnight/40"></div>
           
           {/* Category Badge over Image */}
-          <span className="absolute top-4 left-4 rounded-none border border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-slate-800 dark:bg-[#D4FF00]/10 dark:text-[#D4FF00] font-mono text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 backdrop-blur-md">
+          <span className="absolute top-4 left-4 rounded-none border border-amp/30 bg-amp/10 text-amp dark:border-amp/30 dark:bg-amp/10 dark:text-amp font-mono text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 backdrop-blur-md">
             {asset.category}
           </span>
 
           {/* Absolute bottom details */}
           <div className="absolute bottom-5 left-6 right-6">
-            <p className="text-xs font-mono font-bold text-indigo-600 dark:text-[#D4FF00] flex items-center mb-1 uppercase tracking-wider">
+            <p className="text-xs font-mono font-bold text-amp dark:text-amp flex items-center mb-1 uppercase tracking-wider">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -112,9 +112,9 @@ export default function MediaDetailModal({ asset, onClose }) {
               </svg>
               {asset.location}
             </p>
-            <h3 className="text-2xl font-serif text-slate-900 dark:text-white tracking-tight sm:text-3xl flex flex-wrap items-center gap-2">
+            <h3 className="text-2xl font-sans font-bold text-inkslate dark:text-white tracking-tight sm:text-3xl flex flex-wrap items-center gap-2">
               <span>{asset.title}</span>
-              <span className="inline-flex items-center gap-1 rounded-none border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1 rounded-none border border-signal/40 bg-signal/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-signal dark:text-signal uppercase tracking-widest">
                 ✓ Verified Spot
               </span>
             </h3>
@@ -134,12 +134,12 @@ export default function MediaDetailModal({ asset, onClose }) {
           </div>
 
           {/* Fast Specifications Panel */}
-          <div className="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-[#121212]">
+          <div className="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-midnight/60">
             <div>
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-0.5">
                 Estimated Reach
               </span>
-              <span className="text-sm font-mono font-semibold text-slate-900 dark:text-white">
+              <span className="text-sm font-mono font-semibold text-inkslate dark:text-white">
                 {asset.reach}
               </span>
             </div>
@@ -147,15 +147,15 @@ export default function MediaDetailModal({ asset, onClose }) {
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-0.5">
                 Availability Specs
               </span>
-              <span className="text-sm font-mono font-semibold text-slate-900 dark:text-white">
+              <span className="text-sm font-mono font-semibold text-inkslate dark:text-white">
                 {asset.specs}
               </span>
             </div>
           </div>
 
           {/* Creative Specs Panel */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-100/40 p-4 dark:border-white/10 dark:bg-[#121212]">
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-[#D4FF00] mb-2 flex items-center">
+          <div className="rounded-2xl border border-slate-200 bg-slate-100/40 p-4 dark:border-white/10 dark:bg-midnight/60">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-amp dark:text-amp mb-2 flex items-center">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -178,7 +178,7 @@ export default function MediaDetailModal({ asset, onClose }) {
           </div>
 
           {/* Availability Timeline Section */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 dark:border-white/10 dark:bg-[#121212]">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 dark:border-white/10 dark:bg-midnight/60">
             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3 flex items-center">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -186,7 +186,7 @@ export default function MediaDetailModal({ asset, onClose }) {
                 viewBox="0 0 24 24"
                 strokeWidth="2"
                 stroke="currentColor"
-                className="mr-1.5 h-4 w-4 text-indigo-600 dark:text-[#D4FF00]"
+                className="mr-1.5 h-4 w-4 text-amp dark:text-amp"
               >
                 <path
                   strokeLinecap="round"
@@ -202,8 +202,8 @@ export default function MediaDetailModal({ asset, onClose }) {
                   key={month}
                   className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-center transition-all duration-300 font-mono ${
                     isAvailable
-                      ? "bg-green-50/60 border-green-200 text-green-700 dark:bg-emerald-950/20 dark:border-emerald-800/50 dark:text-emerald-400"
-                      : "bg-red-50/60 border-red-150 text-red-650 line-through dark:bg-red-950/20 dark:border-red-900/50 dark:text-red-400"
+                      ? "bg-signal/10 border-signal/30 text-signal dark:bg-signal/10 dark:border-signal/30 dark:text-signal"
+                      : "bg-alertred/10 border-alertred/30 text-alertred line-through dark:bg-alertred/10 dark:border-alertred/30 dark:text-alertred"
                   }`}
                 >
                   <span className="text-xs font-bold">{month}</span>
@@ -217,10 +217,10 @@ export default function MediaDetailModal({ asset, onClose }) {
         </div>
 
         {/* Footer Pricing & CTA Section */}
-        <div className="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-row items-center justify-between flex-shrink-0 dark:border-white/10 dark:bg-[#0A0A0A] transition-colors duration-200">
+        <div className="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-row items-center justify-between flex-shrink-0 dark:border-white/10 dark:bg-midnight transition-colors duration-200">
           <div>
             <p className="text-xs font-mono text-slate-500 uppercase tracking-wider">Base Price / Month</p>
-            <p className="text-xl font-mono font-extrabold text-indigo-600 dark:text-[#D4FF00]">
+            <p className="text-xl font-mono font-extrabold text-amp dark:text-amp">
               ₹{(asset.price * 30).toLocaleString()}
               <span className="text-xs font-normal text-slate-400 font-sans"> (est. net)</span>
             </p>
@@ -233,10 +233,10 @@ export default function MediaDetailModal({ asset, onClose }) {
             onClick={handleActionClick}
             className={`rounded-xl px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 ${
               isCompletelyBooked && !inBag
-                ? "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed dark:bg-slate-900 dark:text-slate-500 dark:border-slate-800"
+                ? "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed dark:bg-midnight/80 dark:text-slate-500 dark:border-slate-800"
                 : inBag
-                ? "bg-rose-100 text-rose-700 border border-rose-250 hover:bg-rose-600 hover:text-white dark:bg-rose-950/30 dark:text-rose-400 dark:border-rose-800/60 dark:hover:bg-rose-900/40 dark:hover:text-white"
-                : "bg-indigo-600 text-white dark:bg-[#D4FF00] dark:text-black hover:bg-indigo-500 dark:hover:bg-[#c2eb00] hover:shadow-lg dark:hover:shadow-[0_0_20px_rgba(212,255,0,0.4)] cursor-pointer"
+                ? "bg-alertred/10 text-alertred border border-alertred/30 hover:bg-alertred hover:text-white dark:bg-alertred/10 dark:text-alertred dark:border-alertred/30 dark:hover:bg-alertred dark:hover:text-white"
+                : "bg-amp text-midnight font-bold hover:bg-[#A6DC00] hover:shadow-lg cursor-pointer"
             }`}
           >
             {isCompletelyBooked && !inBag

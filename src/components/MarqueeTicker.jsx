@@ -18,10 +18,10 @@ export default function MarqueeTicker() {
   const tickerItems = [...domains, ...domains];
 
   return (
-    <div className="w-full border-y border-slate-200/80 bg-slate-100/60 dark:border-white/10 dark:bg-[#0A0A0A] py-3.5 overflow-hidden backdrop-blur-md relative select-none">
+    <div className="w-full border-y border-slate-200/80 bg-slate-100/60 dark:border-white/10 dark:bg-midnight py-3.5 overflow-hidden backdrop-blur-md relative select-none">
       {/* Edge gradient masks for smooth fade */}
-      <div className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-20 bg-gradient-to-r from-slate-50 dark:from-[#0A0A0A] to-transparent"></div>
-      <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-20 bg-gradient-to-l from-slate-50 dark:from-[#0A0A0A] to-transparent"></div>
+      <div className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-20 bg-gradient-to-r from-gridwhite dark:from-midnight to-transparent"></div>
+      <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-20 bg-gradient-to-l from-gridwhite dark:from-midnight to-transparent"></div>
 
       {/* Marquee Track */}
       <div className="flex items-center">
@@ -29,13 +29,13 @@ export default function MarqueeTicker() {
           {tickerItems.map((item, index) => (
             <div
               key={index}
-              className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-4 py-2 shadow-xs dark:border-white/10 dark:bg-[#121212] transition-all duration-300 hover:border-indigo-500/40 dark:hover:border-[#D4FF00]/50 flex-shrink-0"
+              className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-4 py-2 shadow-xs dark:border-white/10 dark:bg-midnight/80 transition-all duration-300 hover:border-amp/40 dark:hover:border-amp/50 flex-shrink-0"
             >
               <span className="text-base">{item.icon}</span>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-inkslate dark:text-slate-200">
                 {item.name}
               </span>
-              <span className="rounded-none border border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-slate-800 dark:bg-[#D4FF00]/10 dark:text-[#D4FF00] px-2 py-0.5 text-[10px] font-mono font-extrabold uppercase tracking-widest">
+              <span className="rounded-none border border-amp/30 bg-amp/10 text-amp dark:border-amp/30 dark:bg-amp/10 dark:text-amp px-2 py-0.5 text-[10px] font-mono font-extrabold uppercase tracking-widest">
                 {item.badge}
               </span>
             </div>

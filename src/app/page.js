@@ -8,9 +8,15 @@ import BagDrawer from "@/components/BagDrawer";
 import MediaDetailModal from "@/components/MediaDetailModal";
 import CompareModal from "@/components/CompareModal";
 import MediaPlanner from "@/components/MediaPlanner";
+import MediaPlanning from "@/components/MediaPlanning";
+import ListingCard from "@/components/ListingCard";
+import ForBrandsSection from "@/components/ForBrandsSection";
+import ForMediaOwnersSection from "@/components/ForMediaOwnersSection";
 import { mockAdvertisingAssets } from "@/data/mockData";
 import { useBag } from "@/context/BagContext";
 import { taxonomy, categoryMetadata } from "@/data/structureData";
+import MediaBuying from "@/components/MediaBuying";
+import { getRecommendedListings, calculateListingScore } from "@/utils/recommendationEngine";
 
 const subcategoryIcons = {
   "Television": "📺",
@@ -236,19 +242,20 @@ export default function Home() {
       );
 
       // If we have selected product sector & target audience filters from the configuration step
-      if (selectedProductSector && selectedTargetAudience) {
-        const exactMatch = subCategoryAssets.filter(
-          (asset) =>
-            asset.productSector === selectedProductSector &&
-            asset.targetAudience === selectedTargetAudience
-        );
+      if (selectedProductSector || selectedTargetAudience) {
+        const sectorToUse = selectedProductSector || selectedTargetAudience;
+        const scoredAssets = subCategoryAssets.map((asset) => {
+          const score = calculateListingScore(asset, sectorToUse, selectedTargetAudience);
+          const isRecommended = score >= 70;
+          return {
+            ...asset,
+            recommendationScore: score,
+            isRecommended,
+            recommendationBadge: isRecommended ? "Recommended Strategy Match" : null,
+          };
+        }).sort((a, b) => b.recommendationScore - a.recommendationScore);
 
-        if (exactMatch.length > 0) {
-          return { assets: exactMatch, isFallback: false };
-        } else {
-          // Fallback to showing everything in this subcategory
-          return { assets: subCategoryAssets, isFallback: true };
-        }
+        return { assets: scoredAssets, isFallback: false };
       }
 
       return { assets: subCategoryAssets, isFallback: false };
@@ -377,7 +384,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-slate-900 dark:bg-[#080808] dark:text-slate-100 selection:bg-indigo-500 selection:text-white transition-colors duration-200">
+    <div className="flex min-h-screen flex-col bg-gridwhite text-inkslate dark:bg-midnight dark:text-gridwhite selection:bg-amp selection:text-white transition-colors duration-200">
       {/* Navbar Component */}
       <Navbar onLogoClick={handleResetFilters} />
 
@@ -398,160 +405,182 @@ export default function Home() {
 
         {/* Core Operational Pillars Bento Grid Section */}
         {mainPillar === "landing" ? (
-          <section id="explore" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-            <div className="space-y-10 animate-fade-in max-w-6xl mx-auto py-4">
-              <div className="text-center max-w-3xl mx-auto">
-                <h2 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl font-display">
-                  Orchestrate Your Brand Presence
-                </h2>
-                <p className="mt-4 text-base font-medium text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Engineered for agency professionals and growth leaders. Select an engine below to explore active inventory, build AI strategy plans, or manage production.
-                </p>
-              </div>
-
-              {/* Bento Grid Layout */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
-                {/* Media Buying Bento Card (Wide Span - 7 Cols) */}
-                <div
-                  onClick={() => {
-                    setMainPillar("buying");
-                    setCurrentView("categories");
-                    const exploreSec = document.getElementById("explore");
-                    if (exploreSec) exploreSec.scrollIntoView({ behavior: "smooth" });
-                    pushViewState("categories", null, null);
-                  }}
-                  className="group relative md:col-span-7 flex flex-col justify-between rounded-3xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#121212] p-8 lg:p-10 shadow-xl backdrop-blur-lg transition-all duration-300 hover:border-indigo-500/50 dark:hover:border-[#D4FF00]/50 hover:shadow-xl dark:hover:shadow-[0_0_30px_rgba(212,255,0,0.15)] hover:-translate-y-1.5 cursor-pointer overflow-hidden"
-                >
-                  {/* Glowing background accent */}
-                  <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-indigo-500/10 dark:bg-[#D4FF00]/10 blur-3xl group-hover:bg-indigo-500/20 dark:group-hover:bg-[#D4FF00]/20 transition-all"></div>
-
-                  <div>
-                    <div className="flex items-center justify-between mb-8">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 dark:bg-[#D4FF00]/10 dark:border-[#D4FF00]/30 text-2xl group-hover:scale-110 transition-transform duration-300">
-                        🛒
-                      </div>
-                      <span className="rounded-none border border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-[#D4FF00]/30 dark:bg-[#D4FF00]/10 dark:text-[#D4FF00] px-3 py-1 text-xs font-mono font-extrabold uppercase tracking-widest">
-                        ⚡ Direct Catalog Access
-                      </span>
-                    </div>
-
-                    <h3 className="text-3xl font-serif tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-[#D4FF00] transition-colors">
-                      Media Buying
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-350">
-                      Instantly discover, compare, and reserve verified ad placements across billboards, transit, digital networks, and cinema spots in real-time.
-                    </p>
-
-                    {/* Micro-features pill list */}
-                    <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-wider">
-                      <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1">
-                        ✓ Instant Booking
-                      </span>
-                      <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1">
-                        ✓ Matrix Filter
-                      </span>
-                      <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1">
-                        ✓ 3-Way Compare
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="mt-10 flex items-center justify-between border-t border-slate-100 dark:border-white/10 pt-6">
-                    <span className="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                      Multi-Channel Inventory
-                    </span>
-                    <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-[#D4FF00] group-hover:translate-x-1 transition-transform">
-                      Explore Inventory &rarr;
-                    </span>
-                  </div>
+          <>
+            <section id="explore" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+              <div className="space-y-10 animate-fade-in max-w-6xl mx-auto py-4">
+                <div className="text-center max-w-3xl mx-auto">
+                  <h2 className="text-3xl font-bold tracking-tight text-inkslate dark:text-white sm:text-5xl font-display">
+                    Orchestrate Your Brand Presence
+                  </h2>
+                  <p className="mt-4 text-base font-medium text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Engineered for agency professionals and growth leaders. Select an engine below to explore active inventory, build AI strategy plans, or manage production.
+                  </p>
                 </div>
 
-                {/* Media Planning Bento Card (Wide Span - 5 Cols) */}
-                <div
-                  onClick={() => {
-                    setMainPillar("planning");
-                    setPlanningStep(1);
-                    const exploreSec = document.getElementById("explore");
-                    if (exploreSec) exploreSec.scrollIntoView({ behavior: "smooth" });
-                    pushViewState("planning", null, null);
-                  }}
-                  className="group relative md:col-span-5 flex flex-col justify-between rounded-3xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#121212] p-8 lg:p-10 shadow-xl backdrop-blur-lg transition-all duration-300 hover:border-indigo-500/50 dark:hover:border-[#D4FF00]/50 hover:shadow-xl dark:hover:shadow-[0_0_30px_rgba(212,255,0,0.15)] hover:-translate-y-1.5 cursor-pointer overflow-hidden"
-                >
-                  {/* Glowing background accent */}
-                  <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-indigo-500/10 dark:bg-[#D4FF00]/10 blur-3xl group-hover:bg-indigo-500/20 dark:group-hover:bg-[#D4FF00]/20 transition-all"></div>
+                {/* Bento Grid Layout */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
+                  {/* Media Buying Bento Card (Wide Span - 7 Cols) */}
+                  <div
+                    onClick={() => {
+                      setMainPillar("buying");
+                      setCurrentView("categories");
+                      const exploreSec = document.getElementById("explore");
+                      if (exploreSec) exploreSec.scrollIntoView({ behavior: "smooth" });
+                      pushViewState("categories", null, null);
+                    }}
+                    className="group relative md:col-span-7 flex flex-col justify-between rounded-3xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-midnight/80 p-8 lg:p-10 shadow-xl backdrop-blur-lg transition-all duration-300 hover:border-amp/50 dark:hover:border-amp/50 hover:shadow-xl dark:hover:shadow-[0_0_30px_rgba(255,90,31,0.15)] hover:-translate-y-1.5 cursor-pointer overflow-hidden"
+                  >
+                    {/* Glowing background accent */}
+                    <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amp/10 blur-3xl group-hover:bg-amp/20 transition-all"></div>
 
-                  <div>
-                    <div className="flex items-center justify-between mb-8">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 dark:bg-[#D4FF00]/10 dark:border-[#D4FF00]/30 text-2xl group-hover:scale-110 transition-transform duration-300">
-                        🎯
-                      </div>
-                      <span className="rounded-none border border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-[#D4FF00]/30 dark:bg-[#D4FF00]/10 dark:text-[#D4FF00] px-3 py-1 text-xs font-mono font-extrabold uppercase tracking-widest">
-                        🎯 Smart Budget Allocator
-                      </span>
-                    </div>
-
-                    <h3 className="text-3xl font-serif tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-[#D4FF00] transition-colors">
-                      Media Planning
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-350">
-                      Configure product sector, target vertical, and budget cap to automatically calculate optimized campaign strategies.
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-wider">
-                      <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1">
-                        ✓ Budget Optimization
-                      </span>
-                      <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1">
-                        ✓ Multi-Month Strategy
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="mt-10 flex items-center justify-between border-t border-slate-100 dark:border-white/10 pt-6">
-                    <span className="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                      Custom Strategy
-                    </span>
-                    <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-[#D4FF00] group-hover:translate-x-1 transition-transform">
-                      Design Campaign &rarr;
-                    </span>
-                  </div>
-                </div>
-
-                {/* Media Production Bento Card (Full Width Span - 12 Cols) */}
-                <div
-                  className="group relative md:col-span-12 flex flex-col md:flex-row items-center justify-between rounded-3xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-[#121212]/60 p-8 shadow-lg backdrop-blur-lg transition-all duration-300 overflow-hidden cursor-not-allowed select-none"
-                >
-                  <div className="flex items-center gap-6">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-500 text-3xl flex-shrink-0">
-                      🎨
-                    </div>
                     <div>
-                      <div className="flex items-center gap-3">
-                        <h3 className="text-2xl font-serif text-slate-900 dark:text-white">
-                          Media Production & Creative Suite
-                        </h3>
-                        <span className="rounded-none border border-amber-500/30 bg-amber-500/10 px-3 py-0.5 text-[10px] font-mono font-extrabold uppercase tracking-widest text-amber-400">
-                          🎬 Coming Soon
+                      <div className="flex items-center justify-between mb-8">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amp/10 border border-amp/30 text-amp dark:bg-amp/10 dark:border-amp/30 text-2xl group-hover:scale-110 transition-transform duration-300">
+                          🛒
+                        </div>
+                        <span className="rounded-none border border-amp/30 bg-amp/10 text-amp dark:border-amp/30 dark:bg-amp/10 dark:text-amp px-3 py-1 text-xs font-mono font-extrabold uppercase tracking-widest">
+                          ⚡ Direct Catalog Access
                         </span>
                       </div>
-                      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
-                        Scriptwriting, high-definition video rendering, banner sizing for DOOH, and full agency production pipeline oversight.
+
+                      <h3 className="text-3xl font-display font-bold tracking-tight text-inkslate dark:text-white group-hover:text-amp dark:group-hover:text-amp transition-colors">
+                        Media Buying
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-350">
+                        Instantly discover, compare, and reserve verified ad placements across billboards, transit, digital networks, and cinema spots in real-time.
                       </p>
+
+                      {/* Micro-features pill list */}
+                      <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-wider">
+                        <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-midnight border border-slate-200 dark:border-slate-800 px-2.5 py-1">
+                          ✓ Instant Booking
+                        </span>
+                        <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-midnight border border-slate-200 dark:border-slate-800 px-2.5 py-1">
+                          ✓ Matrix Filter
+                        </span>
+                        <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-midnight border border-slate-200 dark:border-slate-800 px-2.5 py-1">
+                          ✓ 3-Way Compare
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="mt-10 flex items-center justify-between border-t border-slate-100 dark:border-white/10 pt-6">
+                      <span className="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                        Multi-Channel Inventory
+                      </span>
+                      <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amp dark:text-amp group-hover:translate-x-1 transition-transform">
+                        Explore Inventory &rarr;
+                      </span>
                     </div>
                   </div>
 
-                  <div className="mt-6 md:mt-0 flex-shrink-0">
-                    <span className="inline-flex items-center gap-2 rounded-lg bg-slate-100 dark:bg-slate-900 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800">
-                      🔒 Module Under Development
-                    </span>
+                  {/* Media Planning Bento Card (Wide Span - 5 Cols) */}
+                  <div
+                    onClick={() => {
+                      setMainPillar("planning");
+                      setPlanningStep(1);
+                      const exploreSec = document.getElementById("explore");
+                      if (exploreSec) exploreSec.scrollIntoView({ behavior: "smooth" });
+                      pushViewState("planning", null, null);
+                    }}
+                    className="group relative md:col-span-5 flex flex-col justify-between rounded-3xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-midnight/80 p-8 lg:p-10 shadow-xl backdrop-blur-lg transition-all duration-300 hover:border-amp/50 dark:hover:border-amp/50 hover:shadow-xl dark:hover:shadow-[0_0_30px_rgba(255,90,31,0.15)] hover:-translate-y-1.5 cursor-pointer overflow-hidden"
+                  >
+                    {/* Glowing background accent */}
+                    <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amp/10 blur-3xl group-hover:bg-amp/20 transition-all"></div>
+
+                    <div>
+                      <div className="flex items-center justify-between mb-8">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amp/10 border border-amp/30 text-amp dark:bg-amp/10 dark:border-amp/30 text-2xl group-hover:scale-110 transition-transform duration-300">
+                          🎯
+                        </div>
+                        <span className="rounded-none border border-amp/30 bg-amp/10 text-amp dark:border-amp/30 dark:bg-amp/10 dark:text-amp px-3 py-1 text-xs font-mono font-extrabold uppercase tracking-widest">
+                          🎯 Smart Budget Allocator
+                        </span>
+                      </div>
+
+                      <h3 className="text-3xl font-display font-bold tracking-tight text-inkslate dark:text-white group-hover:text-amp dark:group-hover:text-amp transition-colors">
+                        Media Planning
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-350">
+                        Configure product sector, target vertical, and budget cap to automatically calculate optimized campaign strategies.
+                      </p>
+
+                      <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-wider">
+                        <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-midnight border border-slate-200 dark:border-slate-800 px-2.5 py-1">
+                          ✓ Budget Optimization
+                        </span>
+                        <span className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-midnight border border-slate-200 dark:border-slate-800 px-2.5 py-1">
+                          ✓ Multi-Month Strategy
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="mt-10 flex items-center justify-between border-t border-slate-100 dark:border-white/10 pt-6">
+                      <span className="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                        Custom Strategy
+                      </span>
+                      <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amp dark:text-amp group-hover:translate-x-1 transition-transform">
+                        Design Campaign &rarr;
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Media Production Bento Card (Full Width Span - 12 Cols) */}
+                  <div
+                    className="group relative md:col-span-12 flex flex-col md:flex-row items-center justify-between rounded-3xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-midnight/60 p-8 shadow-lg backdrop-blur-lg transition-all duration-300 overflow-hidden cursor-not-allowed select-none"
+                  >
+                    <div className="flex items-center gap-6">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-beacon/10 border border-beacon/30 text-beacon text-3xl flex-shrink-0">
+                        🎨
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-3">
+                          <h3 className="text-2xl font-display font-bold text-inkslate dark:text-white">
+                            Media Production & Creative Suite
+                          </h3>
+                          <span className="rounded-none border border-beacon/30 bg-beacon/10 px-3 py-0.5 text-[10px] font-mono font-extrabold uppercase tracking-widest text-beacon">
+                            🎬 Coming Soon
+                          </span>
+                        </div>
+                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+                          Scriptwriting, high-definition video rendering, banner sizing for DOOH, and full agency production pipeline oversight.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 md:mt-0 flex-shrink-0">
+                      <span className="inline-flex items-center gap-2 rounded-lg bg-slate-100 dark:bg-midnight px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800">
+                        🔒 Module Under Development
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
+
+            {/* Dedicated Value Proposition Section 1: For Brands & Advertisers */}
+            <ForBrandsSection
+              onExploreClick={() => {
+                setMainPillar("buying");
+                setCurrentView("categories");
+                const exploreSec = document.getElementById("explore");
+                if (exploreSec) exploreSec.scrollIntoView({ behavior: "smooth" });
+                pushViewState("categories", null, null);
+              }}
+            />
+
+            {/* Dedicated Value Proposition Section 2: For Media Owners & Asset Operators */}
+            <ForMediaOwnersSection
+              onListAssetsClick={() => {
+                if (typeof window !== "undefined") {
+                  window.dispatchEvent(new CustomEvent("open-lead-popup"));
+                }
+              }}
+            />
+          </>
         ) : mainPillar === "planning" ? (
           <section id="explore" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-            <MediaPlanner
+            <MediaPlanning
               onBackToLanding={() => {
                 setMainPillar("landing");
                 pushViewState("home", null, null);
@@ -567,19 +596,22 @@ export default function Home() {
                   setMainPillar("landing");
                   pushViewState("home", null, null);
                 }}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 dark:border-white/10 dark:bg-[#121212] dark:text-slate-300 dark:hover:bg-[#1a1a1a] dark:hover:text-white transition-all cursor-pointer animate-fade-in"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-inkslate dark:border-white/10 dark:bg-midnight/80 dark:text-slate-300 dark:hover:bg-midnight dark:hover:text-white transition-all cursor-pointer animate-fade-in"
               >
                 &larr; Back to Core Pillars
               </button>
             </div>
 
+            {/* Media Buying Marketplace & Recommendation Engine Catalog View */}
+            <MediaBuying />
+
             {smartPlan ? (
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
               <div>
-                <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                <h2 className="text-2xl font-bold tracking-tight text-inkslate dark:text-white sm:text-3xl">
                   Your Suggested Campaign Mix
                 </h2>
-                <p className="mt-2 text-slate-505 dark:text-slate-400 text-sm">
+                <p className="mt-2 text-slate-500 dark:text-slate-400 text-sm">
                   Optimized package fitting your ₹{smartPlan.originalBudget.toLocaleString()} budget limit.
                 </p>
               </div>
@@ -589,7 +621,7 @@ export default function Home() {
                   setSmartPlan(null);
                   setSmartPlanError("");
                 }}
-                className="mt-4 md:mt-0 text-sm font-semibold text-violet-600 hover:text-violet-500 dark:text-violet-400 dark:hover:text-violet-300 transition-colors"
+                className="mt-4 md:mt-0 text-sm font-semibold text-amp hover:underline dark:text-amp transition-colors"
               >
                 Back to Catalog
               </button>
@@ -599,7 +631,7 @@ export default function Home() {
               {currentView !== "intersection" && (
                 <div className={`flex flex-col md:flex-row md:items-end justify-between mb-10 ${currentView === "categories" ? "md:items-center md:justify-center text-center" : ""}`}>
                   <div className={currentView === "categories" ? "max-w-xl mx-auto" : ""}>
-                    <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                    <h2 className="text-2xl font-bold tracking-tight text-inkslate dark:text-white sm:text-3xl">
                       {currentView === "categories" && "Explore Media Channels"}
                       {currentView === "subcategories" && `${selectedCategory}`}
                       {currentView === "products" && (
@@ -607,7 +639,7 @@ export default function Home() {
                           selectedProductSector && selectedTargetAudience ? (
                             <span className="flex flex-col sm:flex-row sm:items-center gap-2">
                               <span>{selectedSubCategory} Placements</span>
-                              <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-950/40 border border-violet-200/50 dark:border-violet-500/20 px-2.5 py-1 rounded-xl w-fit">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-amp dark:text-amp bg-amp/10 border border-amp/30 px-2.5 py-1 rounded-xl w-fit">
                                 🎯 {selectedProductSector} &rarr; {selectedTargetAudience}
                               </span>
                             </span>
@@ -628,7 +660,7 @@ export default function Home() {
                   {(selectedCategory || selectedSubCategory || searchQuery || locationQuery) && (
                     <button
                       onClick={handleResetFilters}
-                      className="mt-4 md:mt-0 text-sm font-semibold text-violet-600 hover:text-violet-500 dark:text-violet-400 dark:hover:text-violet-300 transition-colors"
+                      className="mt-4 md:mt-0 text-sm font-semibold text-amp hover:underline dark:text-amp transition-colors"
                     >
                       Clear all filters & reset
                     </button>
@@ -642,18 +674,18 @@ export default function Home() {
           {smartPlan ? (
             <div className="space-y-10 animate-fade-in">
               {/* Summary Card */}
-              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/60 dark:backdrop-blur-md transition-all duration-300">
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-midnight/80 dark:backdrop-blur-md transition-all duration-300">
                 <div className="flex flex-col lg:flex-row justify-between gap-8">
                   {/* Left: breakdown list */}
                   <div className="flex-1">
-                    <h3 className="text-md font-bold text-slate-900 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-800 pb-2">
+                    <h3 className="text-md font-bold text-inkslate dark:text-white mb-4 border-b border-slate-100 dark:border-white/10 pb-2">
                       Allocation Breakdown
                     </h3>
                     <div className="space-y-3.5">
                       {smartPlan.items.map((item) => (
                         <div
                           key={item.id}
-                          className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5 last:border-b-0 last:pb-0"
+                          className="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-2.5 last:border-b-0 last:pb-0"
                         >
                           <div>
                             <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -672,12 +704,12 @@ export default function Home() {
                   </div>
 
                   {/* Right: progress bar & summary details */}
-                  <div className="lg:w-80 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 pt-6 lg:pt-0 lg:pl-8">
+                  <div className="lg:w-80 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-white/10 pt-6 lg:pt-0 lg:pl-8">
                     <div className="space-y-4">
                       {/* Cost details */}
                       <div className="flex justify-between items-baseline">
                         <span className="text-xs text-slate-500 font-medium">Plan Budget Spent</span>
-                        <span className="text-lg font-black text-slate-900 dark:text-white">
+                        <span className="text-lg font-black text-inkslate dark:text-white">
                           ₹{smartPlan.totalSpent.toLocaleString()}
                           <span className="text-xs font-normal text-slate-400">
                             {" "}
@@ -688,9 +720,9 @@ export default function Home() {
 
                       {/* Progress bar */}
                       <div>
-                        <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-midnight/90 overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 transition-all duration-500"
+                            className="h-full rounded-full bg-amp transition-all duration-500"
                             style={{ width: `${smartPlan.utilizationPercent}%` }}
                           ></div>
                         </div>
@@ -705,7 +737,7 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={handleAddBundle}
-                      className="mt-6 w-full rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-3.5 text-sm font-bold text-white shadow-md hover:from-violet-500 hover:to-indigo-500 hover:shadow-violet-600/25 transition-all duration-300"
+                      className="mt-6 w-full rounded-xl bg-amp hover:bg-[#A6DC00] px-4 py-3.5 text-sm font-bold text-midnight shadow-md transition-all duration-300 cursor-pointer"
                     >
                       Add Entire Bundle to Bag
                     </button>
@@ -715,18 +747,18 @@ export default function Home() {
 
               {/* Grid showing only recommended items */}
               <div>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-405 dark:text-slate-505 mb-6">Included Advertising Slots</h3>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-6">Included Advertising Slots</h3>
                 <div className="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
                   {smartPlan.items.map((asset) => {
                     const inBag = isInBag(asset.id);
                     return (
                       <div
                         key={asset.id}
-                        className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-300 hover:border-indigo-500/50 hover:shadow-xl dark:border-slate-800/90 dark:bg-[#111726]/90 dark:hover:border-indigo-500/50 dark:hover:bg-[#151c2e] hover:-translate-y-1"
+                        className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-300 hover:border-amp/50 hover:shadow-xl dark:border-white/10 dark:bg-midnight/90 dark:hover:border-amp/50 hover:-translate-y-1"
                       >
                         {/* Image Container with Inner Shadow */}
                         <div
-                          className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-[#090D16] cursor-pointer shadow-inner"
+                          className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-midnight cursor-pointer shadow-inner"
                           onClick={() => setActiveDetailAsset(asset)}
                         >
                           <img
@@ -736,17 +768,14 @@ export default function Home() {
                             loading="lazy"
                           />
                           {/* Category Badge */}
-                          <span className="absolute top-3 left-3 rounded-full bg-slate-900/80 px-3 py-1 text-[11px] font-bold text-indigo-300 border border-indigo-500/30 backdrop-blur-md">
+                          <span className="absolute top-3 left-3 rounded-none border border-amp/30 bg-amp/10 text-amp font-mono text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 backdrop-blur-md">
                             {asset.subCategory || asset.category}
                           </span>
 
                           {/* Micro Badges */}
                           <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-1.5 z-10">
-                            <span className="rounded-full bg-emerald-500/95 px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-white border border-emerald-400/30 backdrop-blur-sm shadow-xs select-none">
-                              ✓ Verified Execution
-                            </span>
-                            <span className="rounded-full bg-slate-900/80 px-2 py-0.5 text-[9px] font-bold text-indigo-300 border border-indigo-500/30 backdrop-blur-sm shadow-xs select-none">
-                              ⚡ Fast Fulfillment
+                            <span className="rounded-none border border-signal/30 bg-signal/10 px-2 py-0.5 font-mono text-[9px] font-bold text-signal uppercase tracking-widest backdrop-blur-sm shadow-xs select-none">
+                              ✓ Verified Spot
                             </span>
                           </div>
 
@@ -755,12 +784,12 @@ export default function Home() {
                             className="absolute top-3 right-3 z-10"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <label className="flex items-center space-x-1.5 rounded-full bg-slate-900/70 hover:bg-slate-900/90 px-2.5 py-1 text-[11px] font-bold text-white border border-white/20 backdrop-blur-md cursor-pointer transition-colors shadow-sm select-none">
+                            <label className="flex items-center space-x-1.5 rounded-xl bg-midnight/80 hover:bg-midnight px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-white border border-white/20 backdrop-blur-md cursor-pointer transition-colors shadow-sm select-none">
                               <input
                                 type="checkbox"
                                 checked={selectedCompareAssets.some((item) => item.id === asset.id)}
                                 onChange={() => toggleCompareAsset(asset)}
-                                className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 accent-indigo-600 cursor-pointer"
+                                className="h-3.5 w-3.5 rounded border-slate-300 text-amp focus:ring-amp accent-amp cursor-pointer"
                               />
                               <span>Compare</span>
                             </label>
@@ -771,14 +800,14 @@ export default function Home() {
                         <div className="flex flex-1 flex-col p-6">
                           <div className="flex-1">
                             {/* Location */}
-                            <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400 flex items-center mb-1.5">
+                            <p className="text-xs font-mono font-bold text-amp dark:text-amp flex items-center mb-1.5 uppercase tracking-wider">
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 fill="none"
                                 viewBox="0 0 24 24"
-                                strokeWidth="2"
+                                strokeWidth="2.5"
                                 stroke="currentColor"
-                                className="mr-1 h-3.5 w-3.5 text-indigo-500"
+                                className="mr-1 h-3.5 w-3.5 text-amp dark:text-amp"
                               >
                                 <path
                                   strokeLinecap="round"
@@ -795,25 +824,25 @@ export default function Home() {
                             </p>
                             {/* Title */}
                             <h3
-                              className="text-base font-bold text-slate-800 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors cursor-pointer"
+                              className="text-xl font-sans font-bold text-inkslate dark:text-white group-hover:text-amp dark:group-hover:text-amp transition-colors cursor-pointer"
                               onClick={() => setActiveDetailAsset(asset)}
                             >
                               {asset.title}
                             </h3>
 
                             {/* Reach indicator */}
-                            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                              Est. Reach: <span className="font-semibold text-slate-700 dark:text-slate-300">{asset.reach}</span>
+                            <p className="mt-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+                              Est. Reach: <span className="font-bold text-slate-800 dark:text-slate-200">{asset.reach}</span>
                             </p>
                           </div>
 
                           {/* Pricing and Action */}
-                          <div className="mt-6 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 pt-4">
+                          <div className="mt-6 flex items-center justify-between border-t border-slate-100 dark:border-white/10 pt-4 font-mono">
                             <div>
-                              <p className="text-xs text-slate-400 dark:text-slate-500 font-bold">Price per slot</p>
-                              <p className="text-lg font-black text-slate-900 dark:text-white">
+                              <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Price per slot</p>
+                              <p className="text-lg font-extrabold text-amp dark:text-amp">
                                 ₹{asset.price.toLocaleString()}
-                                <span className="text-xs font-normal text-slate-500 dark:text-slate-400">/day</span>
+                                <span className="text-xs font-normal text-slate-400 font-sans">/day</span>
                               </p>
                             </div>
 
@@ -822,10 +851,10 @@ export default function Home() {
                               type="button"
                               disabled={inBag}
                               onClick={() => !inBag && addToBag(asset)}
-                              className={`rounded-xl px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-300 ${
+                              className={`rounded-xl px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 ${
                                 inBag
-                                  ? "bg-emerald-50 text-emerald-600 border border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/40 cursor-not-allowed"
-                                  : "bg-slate-100 text-slate-800 border border-slate-200 hover:border-indigo-500/50 hover:bg-indigo-600 hover:text-white dark:bg-slate-800/80 dark:text-slate-200 dark:border-slate-700 dark:hover:border-indigo-500/50 dark:hover:bg-indigo-600 dark:hover:text-white"
+                                  ? "bg-signal/10 text-signal border border-signal/30 dark:bg-signal/10 dark:text-signal dark:border-signal/30 cursor-not-allowed"
+                                  : "bg-amp text-midnight font-bold hover:bg-[#A6DC00] cursor-pointer"
                               }`}
                             >
                               {inBag ? "Added" : "Add to Bag"}
@@ -840,35 +869,7 @@ export default function Home() {
             </div>
           ) : (
             <>
-              {currentView === "categories" && (
-                <div className="flex flex-wrap justify-center gap-4 animate-fade-in">
-                  {Object.keys(taxonomy).map((cat) => {
-                    const meta = categoryMetadata[cat];
-                    const itemCount = mockAdvertisingAssets.filter(asset => asset.category === cat).length;
-                    return (
-                      <div
-                        key={cat}
-                        onClick={() => {
-                          setSelectedCategory(cat);
-                          setCurrentView("subcategories");
-                          pushViewState("subcategories", cat, null);
-                        }}
-                        className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:border-indigo-500/50 hover:bg-indigo-50/20 dark:border-white/10 dark:bg-[#121212] dark:hover:border-[#D4FF00]/40 dark:hover:bg-[#D4FF00]/5 hover:-translate-y-1 cursor-pointer w-[calc(50%-8px)] sm:w-[calc(33.33%-12px)] lg:w-[calc(20%-13px)] flex-shrink-0"
-                      >
-                        <span className="text-3xl mb-3 transform group-hover:scale-110 transition-transform duration-300">
-                          {meta.icon}
-                        </span>
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-[#D4FF00]">
-                          {cat}
-                        </span>
-                        <span className="text-[10px] font-mono text-slate-500 mt-1 dark:text-slate-400">
-                          {itemCount} {itemCount === 1 ? 'Slot' : 'Slots'}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
+              {currentView === "categories" && null}
 
               {currentView === "subcategories" && (
                 <div className="space-y-6 animate-fade-in">
@@ -879,9 +880,9 @@ export default function Home() {
                         setCurrentView("categories");
                         pushViewState("categories", null, null);
                       }}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 shadow-sm hover:bg-slate-50 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 shadow-sm hover:bg-slate-50 dark:border-white/10 dark:bg-midnight/80 dark:text-slate-300 dark:hover:bg-midnight transition-all cursor-pointer"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4 text-indigo-600 dark:text-[#D4FF00]">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4 text-amp dark:text-amp">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 12h-15m0 0l6.75 6.75M4.5 12l6.75-6.75" />
                       </svg>
                       <span>← Back to Categories</span>
@@ -901,12 +902,12 @@ export default function Home() {
                             setCurrentView("intersection");
                             pushViewState("intersection", selectedCategory, sub);
                           }}
-                          className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:border-indigo-500/50 hover:bg-indigo-50/20 dark:border-white/10 dark:bg-[#121212] dark:hover:border-[#D4FF00]/40 dark:hover:bg-[#D4FF00]/5 hover:-translate-y-1 cursor-pointer"
+                          className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center shadow-sm transition-all duration-300 hover:border-amp/50 hover:bg-amp/10 dark:border-white/10 dark:bg-midnight/80 dark:hover:border-amp/40 dark:hover:bg-amp/10 hover:-translate-y-1 cursor-pointer"
                         >
                           <span className="text-3xl mb-3 transform group-hover:scale-110 transition-transform duration-300">
                             {icon}
                           </span>
-                          <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-[#D4FF00]">
+                          <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800 group-hover:text-amp dark:text-white dark:group-hover:text-amp">
                             {sub}
                           </span>
                           <span className="text-[10px] font-mono text-slate-500 mt-1 dark:text-slate-400">
@@ -928,22 +929,22 @@ export default function Home() {
                         setCurrentView("subcategories");
                         pushViewState("subcategories", selectedCategory, null);
                       }}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 shadow-sm hover:bg-slate-50 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 shadow-sm hover:bg-slate-50 dark:border-white/10 dark:bg-midnight/80 dark:text-slate-300 dark:hover:bg-midnight transition-all cursor-pointer"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4 text-indigo-600 dark:text-[#D4FF00]">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4 text-amp dark:text-amp">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 12h-15m0 0l6.75 6.75M4.5 12l6.75-6.75" />
                       </svg>
                       <span>← Back to {selectedCategory} Subcategories</span>
                     </button>
                   </div>
 
-                  <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-md dark:border-white/10 dark:bg-[#121212] space-y-8">
+                  <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-md dark:border-white/10 dark:bg-midnight/80 space-y-8">
                     <div className="border-b border-slate-200 dark:border-white/10 pb-4">
-                      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-[#D4FF00]">
+                      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amp dark:text-amp">
                         <span>{subcategoryIcons[selectedSubCategory] || "📁"}</span>
                         <span>{selectedSubCategory} Campaign Matcher</span>
                       </div>
-                      <h3 className="text-2xl font-serif text-slate-900 dark:text-white mt-1">
+                      <h3 className="text-2xl font-sans font-bold text-inkslate dark:text-white mt-1">
                         Configure Your Campaign Match
                       </h3>
                       <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">
@@ -961,11 +962,12 @@ export default function Home() {
                           id="sector-select"
                           value={selectedProductSector}
                           onChange={(e) => setSelectedProductSector(e.target.value)}
-                          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-xs text-slate-800 outline-none focus:border-indigo-500 dark:focus:border-[#D4FF00] dark:border-white/10 dark:bg-[#0A0A0A] dark:text-slate-200 cursor-pointer"
+                          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-xs text-inkslate outline-none focus:border-amp dark:focus:border-amp dark:border-white/10 dark:bg-midnight dark:text-slate-200 cursor-pointer"
                         >
                           <option value="">Select Product Sector...</option>
                           <option value="News & Infotainment">News & Infotainment</option>
                           <option value="Food & Hospitality">Food & Hospitality</option>
+                          <option value="FMCG">FMCG</option>
                           <option value="Music & Entertainment">Music & Entertainment</option>
                           <option value="Sports & Gaming">Sports & Gaming</option>
                           <option value="Wellness & Fitness">Wellness & Fitness</option>
@@ -976,7 +978,6 @@ export default function Home() {
                           <option value="Real Estate">Real Estate</option>
                           <option value="Education">Education</option>
                           <option value="Finance">Finance</option>
-                          <option value="FMCG">FMCG</option>
                         </select>
                       </div>
 
@@ -989,11 +990,12 @@ export default function Home() {
                           id="audience-select"
                           value={selectedTargetAudience}
                           onChange={(e) => setSelectedTargetAudience(e.target.value)}
-                          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-xs text-slate-800 outline-none focus:border-indigo-500 dark:focus:border-[#D4FF00] dark:border-white/10 dark:bg-[#0A0A0A] dark:text-slate-200 cursor-pointer"
+                          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-xs text-inkslate outline-none focus:border-amp dark:focus:border-amp dark:border-white/10 dark:bg-midnight dark:text-slate-200 cursor-pointer"
                         >
                           <option value="">Select Target Audience...</option>
                           <option value="News & Infotainment">News & Infotainment</option>
                           <option value="Food & Hospitality">Food & Hospitality</option>
+                          <option value="FMCG">FMCG</option>
                           <option value="Music & Entertainment">Music & Entertainment</option>
                           <option value="Sports & Gaming">Sports & Gaming</option>
                           <option value="Wellness & Fitness">Wellness & Fitness</option>
@@ -1019,8 +1021,8 @@ export default function Home() {
                         }}
                         className={`w-full rounded-2xl px-6 py-4 text-xs font-mono font-bold uppercase tracking-wider shadow-md transition-all cursor-pointer flex items-center justify-center gap-2 ${
                           selectedProductSector && selectedTargetAudience
-                            ? "bg-indigo-600 text-white hover:bg-indigo-500 dark:bg-[#D4FF00] dark:text-black dark:hover:bg-[#c2eb00] hover:shadow-lg hover:shadow-indigo-600/30 dark:hover:shadow-[0_0_20px_rgba(212,255,0,0.4)]"
-                            : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed shadow-none"
+                            ? "bg-amp text-midnight font-bold hover:bg-[#A6DC00]"
+                            : "bg-slate-200 dark:bg-midnight/90 text-slate-400 dark:text-slate-600 cursor-not-allowed shadow-none"
                         }`}
                       >
                         <span>🔍</span> Reveal Matching Ad Slots
@@ -1044,9 +1046,9 @@ export default function Home() {
                           pushViewState("subcategories", selectedCategory, null);
                         }
                       }}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 shadow-sm hover:bg-slate-50 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 shadow-sm hover:bg-slate-50 dark:border-white/10 dark:bg-midnight/80 dark:text-slate-300 dark:hover:bg-midnight transition-all cursor-pointer"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4 text-indigo-600 dark:text-[#D4FF00]">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4 text-amp dark:text-amp">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 12h-15m0 0l6.75 6.75M4.5 12l6.75-6.75" />
                       </svg>
                       <span>
@@ -1058,7 +1060,7 @@ export default function Home() {
                   )}
 
                   {showFallbackBanner && (
-                    <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300 text-xs font-mono uppercase tracking-wider flex items-center gap-3 animate-fade-in shadow-sm">
+                    <div className="rounded-2xl border border-beacon/30 bg-beacon/10 p-4 text-beacon text-xs font-mono uppercase tracking-wider flex items-center gap-3 animate-fade-in shadow-sm">
                       <span className="text-xl">⚠️</span>
                       <div>
                         <span className="font-bold">No exact matches</span> for this specific combination yet. Showing related alternatives in this sub-category.
@@ -1067,7 +1069,7 @@ export default function Home() {
                   )}
 
                   {filteredAssets.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-[#121212] py-20 text-center px-4 font-mono">
+                    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-midnight/80 py-20 text-center px-4 font-mono">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
@@ -1082,14 +1084,14 @@ export default function Home() {
                           d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
                         />
                       </svg>
-                      <h3 className="mt-4 text-base font-serif font-bold text-slate-900 dark:text-white">No Advertising Slots Found</h3>
+                      <h3 className="mt-4 text-base font-sans font-bold text-inkslate dark:text-white">No Advertising Slots Found</h3>
                       <p className="mt-2 text-xs text-slate-500 dark:text-slate-400 max-w-xs uppercase tracking-wider">
                         We couldn't find any listings matching your search criteria. Try modifying your keywords, location, or selected category.
                       </p>
                       <button
                         type="button"
                         onClick={handleResetFilters}
-                        className="mt-6 rounded-xl bg-indigo-600 text-white dark:bg-[#D4FF00] dark:text-black px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider shadow-md hover:bg-indigo-500 dark:hover:bg-[#c2eb00] transition-colors cursor-pointer"
+                        className="mt-6 rounded-xl bg-amp text-midnight font-bold px-5 py-2.5 text-xs font-mono uppercase tracking-wider shadow-md hover:bg-[#A6DC00] transition-colors cursor-pointer"
                       >
                         Reset All Filters
                       </button>
@@ -1098,96 +1100,17 @@ export default function Home() {
                     <div className="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
                       {filteredAssets.map((asset) => {
                         const inBag = isInBag(asset.id);
+                        const isCompared = selectedCompareAssets.some((item) => item.id === asset.id);
                         return (
-                          <div
+                          <ListingCard
                             key={asset.id}
-                            className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:border-indigo-500/50 hover:shadow-xl dark:border-white/10 dark:bg-[#121212] dark:hover:border-[#D4FF00]/40 hover:-translate-y-1"
-                          >
-                            <div
-                              className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-black cursor-pointer shadow-inner"
-                              onClick={() => setActiveDetailAsset(asset)}
-                            >
-                              <img
-                                src={asset.image}
-                                alt={asset.title}
-                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                loading="lazy"
-                              />
-                              <span className="absolute top-3 left-3 rounded-none border border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-slate-800 dark:bg-[#D4FF00]/10 dark:text-[#D4FF00] font-mono text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 backdrop-blur-md">
-                                {asset.subCategory || asset.category}
-                              </span>
-
-                              {/* Micro Badges */}
-                              <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-1.5 z-10">
-                                <span className="rounded-none border border-emerald-400/40 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest backdrop-blur-sm shadow-xs select-none">
-                                  ✓ Verified Spot
-                                </span>
-                              </div>
-
-                              <div
-                                className="absolute top-3 right-3 z-10"
-                                onClick={(e) => e.stopPropagation()}
-                              >
-                                <label className="flex items-center space-x-1.5 rounded-xl bg-slate-900/70 hover:bg-slate-900 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-white border border-white/20 backdrop-blur-md cursor-pointer transition-colors shadow-sm select-none">
-                                  <input
-                                    type="checkbox"
-                                    checked={selectedCompareAssets.some((item) => item.id === asset.id)}
-                                    onChange={() => toggleCompareAsset(asset)}
-                                    className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 accent-indigo-600 cursor-pointer"
-                                  />
-                                  <span>Compare</span>
-                                </label>
-                              </div>
-                            </div>
-                            <div className="flex flex-1 flex-col p-6">
-                              <div className="flex-1">
-                                <p className="text-xs font-mono font-bold text-indigo-600 dark:text-[#D4FF00] flex items-center mb-1.5 uppercase tracking-wider">
-                                  <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    strokeWidth="2.5"
-                                    stroke="currentColor"
-                                    className="mr-1 h-3.5 w-3.5 text-indigo-600 dark:text-[#D4FF00]"
-                                  >
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                                  </svg>
-                                  {asset.location}
-                                </p>
-                                <h3
-                                  className="text-xl font-serif text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-[#D4FF00] transition-colors cursor-pointer"
-                                  onClick={() => setActiveDetailAsset(asset)}
-                                >
-                                  {asset.title}
-                                </h3>
-                                <p className="mt-2 text-xs font-mono text-slate-500 dark:text-slate-400">
-                                  Est. Reach: <span className="font-bold text-slate-800 dark:text-slate-200">{asset.reach}</span>
-                                </p>
-                              </div>
-                              <div className="mt-6 flex items-center justify-between border-t border-slate-200 dark:border-white/10 pt-4 font-mono">
-                                <div>
-                                  <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Price per slot</p>
-                                  <p className="text-lg font-extrabold text-indigo-600 dark:text-[#D4FF00]">
-                                    ₹{asset.price.toLocaleString()}
-                                    <span className="text-xs font-normal text-slate-400 font-sans">/day</span>
-                                  </p>
-                                </div>
-                                <button
-                                  type="button"
-                                  disabled={inBag}
-                                  onClick={() => !inBag && addToBag(asset)}
-                                  className={`rounded-xl px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 ${
-                                    inBag
-                                      ? "bg-emerald-50 text-emerald-600 border border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/40 cursor-not-allowed"
-                                      : "bg-indigo-600 text-white dark:bg-[#D4FF00] dark:text-black hover:bg-indigo-500 dark:hover:bg-[#c2eb00] hover:shadow-lg dark:hover:shadow-[0_0_20px_rgba(212,255,0,0.4)] cursor-pointer"
-                                  }`}
-                                >
-                                  {inBag ? "Added" : "Add to Bag"}
-                                </button>
-                              </div>
-                            </div>
-                          </div>
+                            asset={asset}
+                            inBag={inBag}
+                            onAddToBag={addToBag}
+                            onOpenDetail={setActiveDetailAsset}
+                            isCompared={isCompared}
+                            onToggleCompare={toggleCompareAsset}
+                          />
                         );
                       })}
                     </div>
@@ -1218,14 +1141,14 @@ export default function Home() {
         {/* Toast Alert for Max Comparison limit */}
         {compareAlertMessage && (
           <div className="fixed top-6 left-1/2 z-50 w-full max-w-md px-4 animate-toast-slide-in no-print">
-            <div className="flex items-center justify-between gap-3 bg-red-50 dark:bg-red-950/90 border border-red-200 dark:border-red-900/50 rounded-2xl p-4 shadow-xl backdrop-blur-md">
-              <div className="flex items-center gap-2.5 text-red-800 dark:text-red-200 text-sm font-semibold">
+            <div className="flex items-center justify-between gap-3 bg-alertred/10 dark:bg-alertred/20 border border-alertred/30 rounded-2xl p-4 shadow-xl backdrop-blur-md">
+              <div className="flex items-center gap-2.5 text-alertred dark:text-alertred text-sm font-semibold font-mono">
                 <span>⚠️</span>
                 <span>{compareAlertMessage}</span>
               </div>
               <button
                 onClick={() => setCompareAlertMessage("")}
-                className="text-red-500 hover:text-red-800 dark:text-red-400 dark:hover:text-red-200 cursor-pointer"
+                className="text-alertred hover:text-alertred dark:text-alertred cursor-pointer"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-4 h-4">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -1238,7 +1161,7 @@ export default function Home() {
         {/* Floating Comparison Action Bar */}
         {selectedCompareAssets.length > 0 && (
           <div className="fixed bottom-6 left-1/2 z-40 w-full max-w-2xl px-4 no-print animate-slide-up">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl border border-slate-200/80 bg-white/95 p-4 shadow-2xl backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/95 transition-all">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl border border-slate-200/80 bg-white/95 p-4 shadow-2xl backdrop-blur-md dark:border-white/10 dark:bg-midnight/95 transition-all">
               {/* Previews and count */}
               <div className="flex items-center gap-3">
                 <div className="flex -space-x-2">
@@ -1247,12 +1170,12 @@ export default function Home() {
                       <img
                         src={asset.image}
                         alt={asset.title}
-                        className="h-10 w-10 rounded-full object-cover border-2 border-white dark:border-slate-900 shadow-md"
+                        className="h-10 w-10 rounded-full object-cover border-2 border-white dark:border-midnight shadow-md"
                       />
                       {/* Individual remove button on hover */}
                       <button
                         onClick={() => setSelectedCompareAssets(prev => prev.filter(item => item.id !== asset.id))}
-                        className="absolute -top-1 -right-1 hidden group-hover/thumb:flex h-4.5 w-4.5 items-center justify-center rounded-full bg-rose-500 text-white text-[10px] shadow cursor-pointer font-bold"
+                        className="absolute -top-1 -right-1 hidden group-hover/thumb:flex h-4.5 w-4.5 items-center justify-center rounded-full bg-alertred text-white text-[10px] shadow cursor-pointer font-bold"
                         title="Remove"
                       >
                         &times;
@@ -1260,8 +1183,8 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <div className="text-xs font-semibold text-slate-550 dark:text-slate-450">
-                  <span className="font-extrabold text-slate-900 dark:text-white">
+                <div className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="font-extrabold text-inkslate dark:text-white">
                     {selectedCompareAssets.length}
                   </span>
                   /3 Items Selected
@@ -1269,16 +1192,16 @@ export default function Home() {
               </div>
 
               {/* Buttons */}
-              <div className="flex items-center gap-2.5 w-full sm:w-auto">
+              <div className="flex items-center gap-2.5 w-full sm:w-auto font-mono">
                 <button
                   onClick={() => setSelectedCompareAssets([])}
-                  className="flex-1 sm:flex-none text-xs font-bold text-slate-550 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="flex-1 sm:flex-none text-xs font-bold text-slate-500 hover:text-inkslate dark:text-slate-400 dark:hover:text-white px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-midnight/80 transition-colors cursor-pointer"
                 >
                   Clear All
                 </button>
                 <button
                   onClick={() => setIsCompareModalOpen(true)}
-                  className="flex-1 sm:flex-none rounded-xl bg-violet-600 hover:bg-violet-500 text-white px-5 py-2.5 text-xs font-bold shadow-lg shadow-violet-600/25 hover:shadow-violet-600/35 transition-all duration-300 whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 sm:flex-none rounded-xl bg-amp text-midnight font-bold hover:bg-[#A6DC00] px-5 py-2.5 text-xs shadow-lg transition-all duration-300 whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer uppercase tracking-wider"
                 >
                   <span>⚖️</span> Compare Side-by-Side
                 </button>
@@ -1289,7 +1212,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white dark:border-white/10 dark:bg-[#080808] py-8 text-center text-xs text-slate-500 dark:text-slate-400 transition-colors duration-200 no-print">
+      <footer className="border-t border-slate-200 bg-white dark:border-white/10 dark:bg-midnight py-8 text-center text-xs font-mono text-slate-500 dark:text-slate-400 transition-colors duration-200 no-print">
         <p>&copy; {new Date().getFullYear()} OTZ Marketplace Inc. All rights reserved.</p>
       </footer>
     </div>
